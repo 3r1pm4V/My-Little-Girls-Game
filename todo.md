@@ -89,7 +89,7 @@ Luật làm việc: xem `AGENTS.md`. Lộ trình: xem `PLAN.md`.
 ## E. PHASE 3 — Bộ máy học (learning engine)
 
 - [ ] **P3-01 (P1)** Schema v2: cấu trúc bài học tích hợp `template`, `skills[]`, `prerequisites[]`, `estimatedMinutes`; giữ tương thích ngược
-- [ ] **P3-02 (P1)** Danh mục kỹ năng (`skills.js`) theo `PLAN.md` mục 5 (id, tên, nhóm, tiên quyết)
+- [x] **P3-02 (P1)** Danh mục 31 kỹ năng (`skills.js`) theo `PLAN.md` mục 5.1: tên song ngữ, môn, chặng, trụ cột, tiên quyết và cờ mastery tùy chọn; API browser/CommonJS, không trùng ID hoặc chu trình (2026-12-02, test: `test-skills.js`; 20/20 suite PASS)
 - [ ] **P3-03 (P1)** Ghi nhận kết quả theo kỹ năng: số lần thử, đúng/sai, lần cuối, mức thành thạo (`blg.progress.v2` + hàm migrate từ dữ liệu cũ)
 - [ ] **P3-04 (P1)** Quy tắc mastery: đạt khi ≥ 4/5 đúng ở 2 phiên khác ngày; kèm unit test
 - [ ] **P3-05 (P1)** "Học hôm nay": tự chọn 3 hoạt động (1 ôn lại, 1 bài mới, 1 trò chơi) trong 5–10 phút
@@ -176,6 +176,7 @@ Luật làm việc: xem `AGENTS.md`. Lộ trình: xem `PLAN.md`.
 | 2026-10-20 | P0-09 | Key đã xóa khỏi code; **chưa xác nhận đã thu hồi tại VieNeu** |
 | 2026-12-02 | P0-09, P0-02 | Chủ dự án xác nhận key VieNeu cũ đã thu hồi; tạo nhánh `feat/P0-02-baseline-tags`, gắn tag `v0-baseline` tại `452a7c9` và `p1-complete` tại `bca7976` |
 | 2026-12-02 | P0-12 | Kiểm kê nguồn gốc/giấy phép font, audio, ảnh, icon và truyện trong `ASSETS.md`; chỉ Baloo 2 có license trực tiếp, các mục thiếu bằng chứng được đánh dấu `UNVERIFIED` (đọc code) |
+| 2026-12-02 | P3-02 | Tạo catalog chuẩn 31 kỹ năng và helpers trong `skills.js`, nạp trước `progress.js`, thêm test ID/field/prerequisite/chu trình/helpers; precache `bhv-v165`, 20/20 suite PASS |
 | 2026-10-20 | Q1, Q2 | Bé 4 tuổi, chưa rành chữ, đếm được 1–10 → đổi định vị 4–6 tuổi (P1-12), mỗi chặng ~3–4 tháng, thêm P3-10; Q2 chờ tên bộ sách |
 | 2026-10-20 | (khung tham chiếu) | Thêm khung Logic Lab (nguồn thương mại, chỉ tham khảo): 3 trụ cột, chủ đề, Toán 3 mảng → P3-11, P4-10…12, P5-07 |
 | 2026-10-20 | P5-01, P5-02 | Cổng phụ huynh SHA-256 + salt, bỏ hoàn toàn `prompt()`, modal #parentPinModal, xuất/nhập v2 bảo vệ 100% dữ liệu & KHÔNG xuất PIN; 11/11 bộ test PASS |

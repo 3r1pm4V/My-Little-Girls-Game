@@ -1,11 +1,11 @@
-// asset-hash: 7c3137d3933a4eba
+// asset-hash: 73b1b484f8043bee
 // ↑ do `node test-sw-precache.js --fix` sinh ra; đừng sửa tay. Đổi bất kỳ file trong CORE/OPT mà chưa chạy --fix thì test sẽ ĐỎ.
-const C = "bhv-v164";
+const C = "bhv-v165";
 
 // Bắt buộc: thiếu 1 file là cài SW thất bại (addAll atomic) → test-sw-precache.js kiểm tra đủ & tồn tại.
 const CORE = [
   "./", "index.html", "styles.css", "bg.webp",
-  "app.js", "data-vn.js", "activities-data.js", "audio-map.js", "img-core.js", "progress.js", "games/count-game.js", "games/toddler-games.js", "games/creative-games.js", "games/fruit-ninja.js", "alphabet.js", "numbers.js", "spelling.js",
+  "app.js", "data-vn.js", "activities-data.js", "audio-map.js", "img-core.js", "skills.js", "progress.js", "games/count-game.js", "games/toddler-games.js", "games/creative-games.js", "games/fruit-ninja.js", "alphabet.js", "numbers.js", "spelling.js",
   "font-vn.ttf", "font-tapviet.ttf", "font-tapviet-cham.ttf",
   "fonts/baloo2-600.woff2", "fonts/baloo2-800.woff2",
   "manifest.webmanifest", "icon-192.png", "icon-512.png", "img/btn_back_circle.png"
