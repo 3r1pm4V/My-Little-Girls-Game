@@ -7,6 +7,10 @@ Mọi thay đổi trong dự án được ghi nhận tại đây theo nguyên t�
 ## [Unreleased]
 
 ### 2026-12-02
+- **feat(P3-01, P3-11): Activity schema v2**:
+  - Thêm `activity.schema.json` theo JSON Schema draft-07, tương thích hoạt động v1 và hỗ trợ 9 template cùng skills, prerequisites, thời lượng, chặng, độ khó, trạng thái duyệt.
+  - Chuẩn hóa enum `theme` và `pillar` theo `PLAN.md`; cho phép field cũ qua `additionalProperties` để không làm hỏng dữ liệu hiện tại.
+  - Thêm `test-activity-schema.js` kiểm tra cấu trúc schema, fixtures v1/v2, case lỗi, skill ID với `SKILLS_CATALOG` và tự duyệt `ACTIVITIES_DATA` khi có dữ liệu; 21/21 test suite PASS.
 - **feat(P3-02): Danh mục chuẩn 31 kỹ năng**:
   - Thêm `skills.js` với tên Việt/Anh, môn, chặng 0–5, trụ cột, quan hệ tiên quyết và cờ mastery tùy chọn; xuất API cho browser và CommonJS.
   - Nạp catalog trước `progress.js`, thêm `test-skills.js` kiểm tra đủ 31 ID theo `PLAN.md`, field bắt buộc, prerequisite tồn tại, không chu trình và helpers.
