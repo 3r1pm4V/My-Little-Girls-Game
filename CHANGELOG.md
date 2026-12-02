@@ -7,6 +7,11 @@ Mọi thay đổi trong dự án được ghi nhận tại đây theo nguyên t�
 ## [Unreleased]
 
 ### 2026-12-02
+- **feat(P3-03, P3-04, P3-06, P3-07): Bộ máy học (Learning Engine) trong `progress.js`**:
+  - Bổ sung `migrateLegacyProgress()` migrate an toàn từ dữ liệu cũ `st` sang `blg.progress.v2` (idempotent, giữ nguyên sao và huy hiệu).
+  - Bổ sung ôn tập giãn cách Leitner (`+1`, `+3`, `+7`, `+14` ngày) với `leitnerBox`, `nextReview` và `getDueReviews()`; nếu ôn sai thì lùi về `learning` (`leitnerBox = 0`), không phạt.
+  - Bổ sung độ khó thích ứng (`1..5`): 3 câu đúng liên tiếp tăng 1 mức, 2 câu sai liên tiếp giảm 1 mức và bật gợi ý (`needsHint: true`), xuất `getAdaptiveDifficulty()`.
+  - Mở rộng `test-progress.js` kiểm chứng đầy đủ migration, mastery, 4 mốc Leitner và độ khó thích ứng; nâng cấp Service Worker cache lên `bhv-v166`; 21/21 test suite PASS.
 - **feat(P3-01, P3-11): Activity schema v2**:
   - Thêm `activity.schema.json` theo JSON Schema draft-07, tương thích hoạt động v1 và hỗ trợ 9 template cùng skills, prerequisites, thời lượng, chặng, độ khó, trạng thái duyệt.
   - Chuẩn hóa enum `theme` và `pillar` theo `PLAN.md`; cho phép field cũ qua `additionalProperties` để không làm hỏng dữ liệu hiện tại.

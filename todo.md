@@ -90,11 +90,11 @@ Luật làm việc: xem `AGENTS.md`. Lộ trình: xem `PLAN.md`.
 
 - [x] **P3-01 (P1)** Schema v2 draft-07: cấu trúc bài học tích hợp `template`, `skills[]`, `prerequisites[]`, `estimatedMinutes`, stage/difficulty/reviewed; giữ tương thích v1 với `content` hoặc dùng `template` (2026-12-02, test: `test-activity-schema.js`; 21/21 suite PASS)
 - [x] **P3-02 (P1)** Danh mục 31 kỹ năng (`skills.js`) theo `PLAN.md` mục 5.1: tên song ngữ, môn, chặng, trụ cột, tiên quyết và cờ mastery tùy chọn; API browser/CommonJS, không trùng ID hoặc chu trình (2026-12-02, test: `test-skills.js`; 20/20 suite PASS)
-- [ ] **P3-03 (P1)** Ghi nhận kết quả theo kỹ năng: số lần thử, đúng/sai, lần cuối, mức thành thạo (`blg.progress.v2` + hàm migrate từ dữ liệu cũ)
-- [ ] **P3-04 (P1)** Quy tắc mastery: đạt khi ≥ 4/5 đúng ở 2 phiên khác ngày; kèm unit test
+- [x] **P3-03 (P1)** Ghi nhận kết quả theo kỹ năng: số lần thử, đúng/sai, lần cuối, mức thành thạo (`blg.progress.v2` + hàm `migrateLegacyProgress()` từ dữ liệu cũ `st` giữ nguyên sao/huy hiệu) (2026-12-02, test: `test-progress.js`; 21/21 suite PASS)
+- [x] **P3-04 (P1)** Quy tắc mastery: đạt khi ≥ 4/5 đúng ở 2 phiên khác ngày; kèm unit test trong `test-progress.js` (2026-12-02, test: `test-progress.js`)
 - [ ] **P3-05 (P1)** "Học hôm nay": tự chọn 3 hoạt động (1 ôn lại, 1 bài mới, 1 trò chơi) trong 5–10 phút
-- [ ] **P3-06 (P2)** Ôn tập giãn cách (Leitner đơn giản: +1, +3, +7, +14 ngày)
-- [ ] **P3-07 (P2)** Điều chỉnh độ khó nhẹ: 3 đúng liên tiếp → tăng, 2 sai liên tiếp → giảm và cho gợi ý (không phạt)
+- [x] **P3-06 (P2)** Ôn tập giãn cách (Leitner đơn giản: +1, +3, +7, +14 ngày, `nextReview`, `getDueReviews()`, sai khi ôn lùi về `learning` không phạt) (2026-12-02, test: `test-progress.js`)
+- [x] **P3-07 (P2)** Điều chỉnh độ khó nhẹ: 3 đúng liên tiếp → tăng, 2 sai liên tiếp → giảm và cho gợi ý (`needsHint: true`, không phạt) (2026-12-02, test: `test-progress.js`)
 - [ ] **P3-08 (P2)** Bản đồ hành trình (các "chặng" mở dần) thay danh sách phẳng
 - [ ] **P3-09 (P3)** Khảo sát đầu vào ngắn (5 phút, do phụ huynh bật) để đặt điểm xuất phát
 - [ ] **P3-10 (P2)** Hồ sơ bé có tuổi/ngày sinh: tự đặt mặc định thời lượng phiên 5–10 phút, độ khó, chặng khởi điểm
@@ -204,3 +204,5 @@ Luật làm việc: xem `AGENTS.md`. Lộ trình: xem `PLAN.md`.
 | 2026-11-18 | P4-NUM100 (Number Range 1–50 / 1–100 Upgrade) | Mở rộng phạm vi số học lên 1–50 & 1–100 (mặc định 100); cập nhật `numberTrainGame`, `mis` (bước nhảy 1/2/5/10), `numF`, `cmpS` (so sánh chữ số lớn), `countGame` (đếm nhóm chục + lẻ); bump sw bhv-v162; 19/19 test PASS |
 | 2026-11-18 | P4-PROMPT-CLARITY (Clearer Math Quiz Prompts) | Bổ sung `COUNT_LABELS`, làm rõ câu hỏi trong `numP`, `numF`, `cmp`, `cmpS`, `mis` (gọi tên vật cần đếm và hành động chọn đáp án); tránh chọn nhầm `empty`; bump sw bhv-v163; 19/19 test PASS |
 | 2026-11-18 | P4-AUDIT-FIX (Quiz Prompt, Empty Guard & Mute Remaining Games) | Sửa câu hỏi `letP()` trong `alphabet.js`, chặn chọn `"empty"` ở `cmp`/`cmpS`/`math10`, tắt nốt giọng AI & `🔊` ở `quiz()`/`fruitSlash`/`match`/`mem`; cập nhật `test-p1-streak-audio.js`; bump sw bhv-v164; 19/19 test PASS |
+
+| 2026-12-02 | P3-03, P3-04, P3-06, P3-07 | Mở rộng `progress.js`: migrate `st` sang `blg.progress.v2`, ôn giãn cách Leitner (+1/+3/+7/+14 ngày, `getDueReviews`), độ khó thích ứng (3 đúng tăng / 2 sai giảm + `needsHint`); bump sw `bhv-v166`; 21/21 test PASS |

@@ -20,7 +20,15 @@ global.localStorage = {
 };
 
 const progress = require('./progress.js');
-const { updateProgress, checkMastery, getSkillLevel } = progress;
+const {
+  updateProgress,
+  checkMastery,
+  getSkillLevel,
+  migrateLegacyProgress,
+  getDueReviews,
+  getAdaptiveDifficulty,
+  readProgressData
+} = progress;
 
 // --- TEST 1: Kỹ năng mới hoàn toàn trả về 'new' ---
 console.log('\n--- TEST 1: Kiểm tra trạng thái kỹ năng mới (new) ---');
@@ -95,8 +103,78 @@ assert.strictEqual(checkMastery('counting_objects'), true, '5 câu đúng liên 
 assert.strictEqual(getSkillLevel('counting_objects'), 'mastered', 'Cấp độ counting_objects phải là "mastered"');
 console.log('✔ Cửa sổ 5 câu trả lời qua 2 ngày đạt >= 4/5 được xác nhận thành công!');
 
-// --- TEST 7: Kiểm tra tích hợp trong app.js (recordActivityProgress) ---
-console.log('\n--- TEST 7: Kiểm tra tích hợp gọi updateProgress trong app.js ---');
+// --- TEST 7: Migration legacy idempotent, không ảnh hưởng phần thưởng ---
+console.log('\n--- TEST 7: Kiểm tra migration dữ liệu legacy ---');
+global.localStorage.clear();
+global.localStorage.setItem('stars', '42');
+global.localStorage.setItem('badges', '["first"]');
+global.localStorage.setItem('st', JSON.stringify({ n: 10, f: 7, w: { 'Chữ a': 2 } }));
+global.localStorage.setItem('bhv_act_stats', JSON.stringify({
+  'act-one': { starts: 5, completes: 4, abandons: 1, title: 'Bài một' }
+}));
+const migrated = migrateLegacyProgress();
+assert.strictEqual(migrated.skills['legacy.quiz.total'].attempts, 10);
+assert.strictEqual(migrated.skills['legacy.quiz.total'].correct, 7);
+assert.strictEqual(migrated.skills['legacy.activity.act-one'].attempts, 5);
+assert.strictEqual(migrated.skills['legacy.activity.act-one'].correct, 4);
+assert.strictEqual(global.localStorage.getItem('stars'), '42', 'Migration không được làm mất sao');
+assert.strictEqual(global.localStorage.getItem('badges'), '["first"]', 'Migration không được làm mất huy hiệu');
+const once = global.localStorage.getItem('blg.progress.v2');
+migrateLegacyProgress();
+assert.strictEqual(global.localStorage.getItem('blg.progress.v2'), once, 'Migration lần hai phải idempotent');
+console.log('✔ Migration st/bhv_act_stats idempotent và giữ nguyên stars/badges');
+
+// --- TEST 8: Leitner +1, +3, +7, +14 ngày và demotion khi ôn sai ---
+console.log('\n--- TEST 8: Kiểm tra Leitner spaced repetition ---');
+global.localStorage.clear();
+global.localStorage.setItem('stars', '99');
+const base = new Date('2026-01-01T10:00:00Z').getTime();
+for (let i = 0; i < 5; i++) updateProgress('vi.letters.vowels', true, base);
+for (let i = 0; i < 4; i++) updateProgress('vi.letters.vowels', true, base + 86400000);
+let leitner = readProgressData().skills['vi.letters.vowels'];
+assert.strictEqual(leitner.level, 'mastered');
+assert.strictEqual(leitner.leitnerBox, 1);
+assert.strictEqual(leitner.nextReview, base + 2 * 86400000, 'Box 1 phải ôn sau 1 ngày');
+assert.strictEqual(getDueReviews(leitner.nextReview - 1).length, 0);
+assert.strictEqual(getDueReviews(leitner.nextReview)[0].skillId, 'vi.letters.vowels');
+updateProgress('vi.letters.vowels', true, leitner.nextReview);
+leitner = readProgressData().skills['vi.letters.vowels'];
+assert.strictEqual(leitner.leitnerBox, 2);
+assert.strictEqual(leitner.nextReview, base + 5 * 86400000, 'Box 2 phải ôn sau 3 ngày');
+updateProgress('vi.letters.vowels', true, leitner.nextReview);
+leitner = readProgressData().skills['vi.letters.vowels'];
+assert.strictEqual(leitner.leitnerBox, 3);
+assert.strictEqual(leitner.nextReview, base + 12 * 86400000, 'Box 3 phải ôn sau 7 ngày');
+updateProgress('vi.letters.vowels', true, leitner.nextReview);
+leitner = readProgressData().skills['vi.letters.vowels'];
+assert.strictEqual(leitner.leitnerBox, 4);
+assert.strictEqual(leitner.nextReview, base + 26 * 86400000, 'Box 4 phải ôn sau 14 ngày');
+updateProgress('vi.letters.vowels', false, leitner.nextReview);
+leitner = readProgressData().skills['vi.letters.vowels'];
+assert.strictEqual(leitner.level, 'learning', 'Ôn sai phải lùi về learning');
+assert.strictEqual(leitner.leitnerBox, 0);
+assert.strictEqual(leitner.nextReview, null);
+assert.strictEqual(checkMastery('vi.letters.vowels'), false, 'Lịch sử cũ không được tái-master ngay sau ôn sai');
+assert.strictEqual(global.localStorage.getItem('stars'), '99', 'Ôn sai không được trừ sao');
+console.log('✔ Leitner lên box đúng lịch và ôn sai demote nhẹ nhàng, không trừ sao');
+
+// --- TEST 9: Adaptive difficulty ---
+console.log('\n--- TEST 9: Kiểm tra độ khó thích ứng ---');
+global.localStorage.clear();
+assert.strictEqual(getAdaptiveDifficulty('math.count.1-5'), 1);
+updateProgress('math.count.1-5', true, base);
+updateProgress('math.count.1-5', true, base + 1);
+updateProgress('math.count.1-5', true, base + 2);
+assert.strictEqual(getAdaptiveDifficulty('math.count.1-5'), 2, '3 đúng liên tiếp phải tăng một mức');
+updateProgress('math.count.1-5', false, base + 3);
+updateProgress('math.count.1-5', false, base + 4);
+const adaptive = readProgressData().skills['math.count.1-5'];
+assert.strictEqual(getAdaptiveDifficulty('math.count.1-5'), 1, '2 sai liên tiếp phải giảm một mức');
+assert.strictEqual(adaptive.needsHint, true, '2 sai liên tiếp phải bật gợi ý');
+console.log('✔ Adaptive difficulty giữ trong 1..5, tăng sau 3 đúng và giảm + gợi ý sau 2 sai');
+
+// --- TEST 10: Kiểm tra tích hợp trong app.js (recordActivityProgress) ---
+console.log('\n--- TEST 10: Kiểm tra tích hợp gọi updateProgress trong app.js ---');
 const appJsCode = fs.readFileSync('app.js', 'utf8');
 assert.ok(appJsCode.includes('function recordActivityProgress'), 'app.js phải có hàm recordActivityProgress');
 assert.ok(appJsCode.includes('recordActivityProgress(isRight, act)'), 'app.js phải gọi recordActivityProgress trong __actChoose');

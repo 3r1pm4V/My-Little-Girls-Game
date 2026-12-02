@@ -8,6 +8,8 @@
 
 (function () {
   const PROGRESS_STORAGE_KEY = "blg.progress.v2";
+  const DAY_MS = 24 * 60 * 60 * 1000;
+  const LEITNER_INTERVAL_DAYS = [1, 3, 7, 14];
 
   /**
    * Truy cập localStorage an toàn trên môi trường trình duyệt và Node.js test
@@ -77,6 +79,74 @@
     }
   }
 
+  /** Đọc một JSON legacy an toàn từ localStorage. */
+  function readLegacyJson(key, fallback) {
+    const store = getStorage();
+    if (!store) return fallback;
+    try {
+      const parsed = JSON.parse(store.getItem(key) || "null");
+      return parsed && typeof parsed === "object" ? parsed : fallback;
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  /**
+   * Di chuyển thống kê legacy vào schema tiến độ v2. Hàm chạy lặp an toàn và
+   * không đọc/ghi các key phần thưởng như stars hoặc badges.
+   * @returns {object} Dữ liệu v2 sau migration
+   */
+  function migrateLegacyProgress() {
+    const data = readProgressData();
+    data.migrations = data.migrations && typeof data.migrations === "object" ? data.migrations : {};
+    let changed = false;
+
+    if (!data.migrations.legacySt) {
+      const legacy = readLegacyJson("st", {});
+      const attempts = Math.max(0, Number(legacy.n) || 0);
+      const correct = Math.min(attempts, Math.max(0, Number(legacy.f) || 0));
+      if (attempts > 0 || Object.keys(legacy.w || {}).length > 0) {
+        data.skills["legacy.quiz.total"] = Object.assign({}, data.skills["legacy.quiz.total"], {
+          attempts: attempts,
+          correct: correct,
+          wrong: Math.max(0, attempts - correct),
+          legacyWrongByLabel: Object.assign({}, legacy.w || {}),
+          level: attempts > 0 ? "learning" : "new",
+          history: (data.skills["legacy.quiz.total"] || {}).history || [],
+          sessions: (data.skills["legacy.quiz.total"] || {}).sessions || {}
+        });
+      }
+      data.migrations.legacySt = true;
+      changed = true;
+    }
+
+    if (!data.migrations.legacyActivityStats) {
+      const stats = readLegacyJson("bhv_act_stats", {});
+      Object.keys(stats).forEach(function (activityId) {
+        const source = stats[activityId] || {};
+        const starts = Math.max(0, Number(source.starts) || 0);
+        const completes = Math.max(0, Number(source.completes) || 0);
+        const safeId = String(activityId).replace(/[^a-zA-Z0-9._-]/g, "-");
+        const id = "legacy.activity." + safeId;
+        data.skills[id] = Object.assign({}, data.skills[id], {
+          attempts: starts,
+          correct: Math.min(starts, completes),
+          completes: completes,
+          abandons: Math.max(0, Number(source.abandons) || 0),
+          legacyActivityId: activityId,
+          level: starts > 0 ? "learning" : "new",
+          history: (data.skills[id] || {}).history || [],
+          sessions: (data.skills[id] || {}).sessions || {}
+        });
+      });
+      data.migrations.legacyActivityStats = true;
+      changed = true;
+    }
+
+    if (changed) saveProgressData(data);
+    return data;
+  }
+
   /**
    * Chuyển đổi timestamp thành chuỗi ngày YYYY-MM-DD theo giờ địa phương
    */
@@ -115,7 +185,16 @@
     if (!data.skills[sId]) {
       data.skills[sId] = {
         history: [],
-        sessions: {}
+        sessions: {},
+        attempts: 0,
+        correct: 0,
+        level: "new",
+        difficulty: 1,
+        consecutiveCorrect: 0,
+        consecutiveWrong: 0,
+        needsHint: false,
+        leitnerBox: 0,
+        nextReview: null
       };
     }
 
@@ -125,6 +204,31 @@
     }
     if (!skill.sessions || typeof skill.sessions !== "object") {
       skill.sessions = {};
+    }
+    const wasMastered = skill.level === "mastered" && !skill.masteryResetAt;
+    const isDueReview = wasMastered && Number.isFinite(skill.nextReview) && ts >= skill.nextReview;
+    skill.attempts = (Number(skill.attempts) || 0) + 1;
+    skill.correct = (Number(skill.correct) || 0) + (right ? 1 : 0);
+    skill.lastSeen = ts;
+    skill.difficulty = Math.min(5, Math.max(1, Number(skill.difficulty) || 1));
+    skill.needsHint = false;
+    if (right) {
+      skill.consecutiveCorrect = (Number(skill.consecutiveCorrect) || 0) + 1;
+      skill.consecutiveWrong = 0;
+      skill.streakCorrect = (Number(skill.streakCorrect) || 0) + 1;
+      if (skill.consecutiveCorrect >= 3) {
+        skill.difficulty = Math.min(5, skill.difficulty + 1);
+        skill.consecutiveCorrect = 0;
+      }
+    } else {
+      skill.consecutiveCorrect = 0;
+      skill.consecutiveWrong = (Number(skill.consecutiveWrong) || 0) + 1;
+      skill.streakCorrect = 0;
+      if (skill.consecutiveWrong >= 2) {
+        skill.difficulty = Math.max(1, skill.difficulty - 1);
+        skill.consecutiveWrong = 0;
+        skill.needsHint = true;
+      }
     }
 
     // 1. Thêm bản ghi vào lịch sử chi tiết
@@ -157,7 +261,31 @@
       timestamp: ts
     });
 
+    if (isDueReview) {
+      if (right) {
+        skill.leitnerBox = Math.min(4, Math.max(1, Number(skill.leitnerBox) || 1) + 1);
+        skill.nextReview = ts + LEITNER_INTERVAL_DAYS[skill.leitnerBox - 1] * DAY_MS;
+      } else {
+        skill.level = "learning";
+        skill.leitnerBox = 0;
+        skill.nextReview = null;
+        skill.masteryResetAt = ts;
+        skill.needsHint = true;
+      }
+    }
+
     saveProgressData(data);
+    if (!wasMastered && checkMastery(sId)) {
+      skill.level = "mastered";
+      skill.masteryResetAt = null;
+      skill.sessionsPassed = Math.max(2, Number(skill.sessionsPassed) || 0);
+      skill.leitnerBox = 1;
+      skill.nextReview = ts + LEITNER_INTERVAL_DAYS[0] * DAY_MS;
+      saveProgressData(data);
+    } else if (!wasMastered && skill.level !== "mastered") {
+      skill.level = "learning";
+      saveProgressData(data);
+    }
     return skill;
   }
 
@@ -176,9 +304,20 @@
     const skill = data.skills[sId];
     if (!skill) return false;
 
-    const sessions = skill.sessions || {};
-    const history = Array.isArray(skill.history) ? skill.history : [];
+    const cutoff = Number(skill.masteryResetAt) || 0;
+    const history = (Array.isArray(skill.history) ? skill.history : []).filter(function (entry) {
+      return (Number(entry.timestamp) || 0) > cutoff;
+    });
     if (history.length === 0) return false;
+
+    const sessions = {};
+    history.forEach(function (entry) {
+      const date = entry.date || getLocalDateString(entry.timestamp);
+      if (!sessions[date]) sessions[date] = { date: date, total: 0, correct: 0, attempts: [] };
+      sessions[date].total++;
+      if (entry.correct) sessions[date].correct++;
+      sessions[date].attempts.push(entry);
+    });
 
     const dateKeys = Object.keys(sessions).sort();
     if (dateKeys.length < 2) {
@@ -275,15 +414,39 @@
 
     const data = readProgressData();
     const skill = data.skills[sId];
-    if (!skill || !skill.history || skill.history.length === 0) {
+    if (!skill || ((!skill.history || skill.history.length === 0) && !(skill.attempts > 0))) {
       return "new";
     }
+
+    if (skill.level === "learning" && skill.masteryResetAt) return "learning";
 
     if (checkMastery(sId)) {
       return "mastered";
     }
 
     return "learning";
+  }
+
+  /**
+   * Lấy danh sách kỹ năng đã đến hạn ôn.
+   * @param {number|Date} [now] Thời điểm đối chiếu
+   * @returns {Array<object>}
+   */
+  function getDueReviews(now) {
+    const ts = now instanceof Date ? now.getTime() : (typeof now === "number" ? now : Date.now());
+    const skills = readProgressData().skills;
+    return Object.keys(skills).filter(function (id) {
+      const skill = skills[id];
+      return skill.level === "mastered" && Number.isFinite(skill.nextReview) && skill.nextReview <= ts;
+    }).map(function (id) {
+      return Object.assign({ skillId: id }, skills[id]);
+    }).sort(function (a, b) { return a.nextReview - b.nextReview; });
+  }
+
+  /** @param {string} skillId @returns {number} Độ khó thích ứng 1..5. */
+  function getAdaptiveDifficulty(skillId) {
+    const skill = readProgressData().skills[String(skillId || "").trim()];
+    return skill ? Math.min(5, Math.max(1, Number(skill.difficulty) || 1)) : 1;
   }
 
   // ========================================================
@@ -293,10 +456,16 @@
     window.updateProgress = updateProgress;
     window.checkMastery = checkMastery;
     window.getSkillLevel = getSkillLevel;
+    window.migrateLegacyProgress = migrateLegacyProgress;
+    window.getDueReviews = getDueReviews;
+    window.getAdaptiveDifficulty = getAdaptiveDifficulty;
     window.Progress = {
       updateProgress,
       checkMastery,
       getSkillLevel,
+      migrateLegacyProgress,
+      getDueReviews,
+      getAdaptiveDifficulty,
       readProgressData,
       saveProgressData,
       STORAGE_KEY: PROGRESS_STORAGE_KEY
@@ -307,6 +476,9 @@
     global.updateProgress = updateProgress;
     global.checkMastery = checkMastery;
     global.getSkillLevel = getSkillLevel;
+    global.migrateLegacyProgress = migrateLegacyProgress;
+    global.getDueReviews = getDueReviews;
+    global.getAdaptiveDifficulty = getAdaptiveDifficulty;
   }
 
   if (typeof module !== "undefined" && module.exports) {
@@ -314,6 +486,9 @@
       updateProgress,
       checkMastery,
       getSkillLevel,
+      migrateLegacyProgress,
+      getDueReviews,
+      getAdaptiveDifficulty,
       readProgressData,
       saveProgressData,
       PROGRESS_STORAGE_KEY
