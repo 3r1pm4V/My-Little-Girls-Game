@@ -7,6 +7,9 @@ Mọi thay đổi trong dự án được ghi nhận tại đây theo nguyên t�
 ## [Unreleased]
 
 ### 2026-12-02
+- **docs(P0-12): Kiểm toán nguồn gốc và giấy phép tài nguyên**:
+  - Tạo `ASSETS.md` kiểm kê font, audio VieNeu/CIT, ảnh nhúng, ảnh rời, nền, icon PWA và nội dung truyện dựa hoàn toàn trên bằng chứng trong repo.
+  - Xác nhận Baloo 2 có SIL Open Font License 1.1 tại `fonts/OFL.txt`; đánh dấu `UNVERIFIED` cho mọi nguồn gốc hoặc giấy phép chưa có bằng chứng trực tiếp, không suy đoán.
 - **chore(P0-09): Thu hồi API key VieNeu cũ**:
   - Chủ dự án xác nhận key từng xuất hiện trong lịch sử Git của repo public đã được thu hồi tại VieNeu dashboard.
 - **chore(P0-02): Thiết lập baseline Git**:

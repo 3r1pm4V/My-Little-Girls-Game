@@ -47,7 +47,7 @@ Luật làm việc: xem `AGENTS.md`. Lộ trình: xem `PLAN.md`.
 - [x] **P0-09 (KHẨN)** API key VieNeu: agent đã xóa khỏi toàn bộ code (2026-10-19); Nghĩa xác nhận key cũ đã được thu hồi tại VieNeu dashboard (2026-12-02, kiểm chứng: chủ dự án xác nhận)
 - [x] **P0-10 (P1)** Báo cáo audit: đã thay bằng bản redacted, chỉ lưu tại `docs/audit.md`, đã xóa file cũ ở root (2026-10-20)
 - [x] **P0-11 (P2)** `server.js` mặc định phục vụ `index.html` (dòng 163–165); đã dọn sạch `test-local.html` (2026-10-20)
-- [ ] **P0-12 (P1)** Xác minh nguồn gốc/giấy phép trong `ASSETS.md` (repo public): font HPTapViet/HPCham, thư mục `audio/`, điều khoản VieNeu, sprite `img-*.js`, truyện. Chưa chắc → ghi `UNVERIFIED`, không đoán
+- [x] **P0-12 (P1)** Xác minh nguồn gốc/giấy phép trong `ASSETS.md` (repo public): font, audio/VieNeu/CIT, sprite `img-*.js`, ảnh rời, icon và truyện; mọi mục thiếu bằng chứng trực tiếp đều ghi `UNVERIFIED` (2026-12-02, kiểm chứng: đọc code)
 - [~] **P0-13 (P1)** Tự động hóa kiểm tra & bump cache `sw.js`: script `test-sw-precache.js --fix`, tích hợp CI GitHub Actions (2026-10-20) — hiện tại cache đạt `bhv-v157`; chờ Nghĩa kiểm tra (thiết bị: máy tính bảng Android của bé, bật chế độ máy bay)
 
 ---
@@ -175,6 +175,7 @@ Luật làm việc: xem `AGENTS.md`. Lộ trình: xem `PLAN.md`.
 | 2026-10-19/20 | P0-01…08, P1-00…P1-10 | Agent hoàn thành, 10/10 bộ test PASS; phần giao diện chờ Nghĩa thử thiết bị |
 | 2026-10-20 | P0-09 | Key đã xóa khỏi code; **chưa xác nhận đã thu hồi tại VieNeu** |
 | 2026-12-02 | P0-09, P0-02 | Chủ dự án xác nhận key VieNeu cũ đã thu hồi; tạo nhánh `feat/P0-02-baseline-tags`, gắn tag `v0-baseline` tại `452a7c9` và `p1-complete` tại `bca7976` |
+| 2026-12-02 | P0-12 | Kiểm kê nguồn gốc/giấy phép font, audio, ảnh, icon và truyện trong `ASSETS.md`; chỉ Baloo 2 có license trực tiếp, các mục thiếu bằng chứng được đánh dấu `UNVERIFIED` (đọc code) |
 | 2026-10-20 | Q1, Q2 | Bé 4 tuổi, chưa rành chữ, đếm được 1–10 → đổi định vị 4–6 tuổi (P1-12), mỗi chặng ~3–4 tháng, thêm P3-10; Q2 chờ tên bộ sách |
 | 2026-10-20 | (khung tham chiếu) | Thêm khung Logic Lab (nguồn thương mại, chỉ tham khảo): 3 trụ cột, chủ đề, Toán 3 mảng → P3-11, P4-10…12, P5-07 |
 | 2026-10-20 | P5-01, P5-02 | Cổng phụ huynh SHA-256 + salt, bỏ hoàn toàn `prompt()`, modal #parentPinModal, xuất/nhập v2 bảo vệ 100% dữ liệu & KHÔNG xuất PIN; 11/11 bộ test PASS |
