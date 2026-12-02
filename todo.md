@@ -1,6 +1,6 @@
 # todo.md — My-Little-Girls-Game ("Bé học vui")
 
-Cập nhật lần cuối: 2026-11-03
+Cập nhật lần cuối: 2026-12-02
 Luật làm việc: xem `AGENTS.md`. Lộ trình: xem `PLAN.md`.
 
 **Ký hiệu**
@@ -37,14 +37,14 @@ Luật làm việc: xem `AGENTS.md`. Lộ trình: xem `PLAN.md`.
 ## B. PHASE 0 — Chuẩn bị & kiểm toán (làm trước tiên)
 
 - [x] **P0-01 (P1)** Đưa `AGENTS.md`, `todo.md`, `PLAN.md` vào root repo; tạo `CHANGELOG.md`, `ASSETS.md` (2026-10-19)
-- [ ] **P0-02 (P1)** Tạo nhánh `main` ổn định + tag `v0-baseline`; quy ước nhánh theo `AGENTS.md` mục 8 — LƯU Ý: gắn tag vào commit cũ trước 2026-10-19 (`git tag v0-baseline <hash>`); gắn thêm tag `p1-complete` ở commit hiện tại
+- [x] **P0-02 (P1)** Tạo nhánh `main` ổn định + tag `v0-baseline`; quy ước nhánh theo `AGENTS.md` mục 8 — tag `v0-baseline` tại commit `452a7c9`, tag `p1-complete` tại commit `bca7976` (2026-12-02, kiểm chứng: `git branch` và `git tag`)
 - [x] **P0-03 (P1)** Kiểm toán code: đọc `app.js`, `sw.js`, `server.js`, `netlify/functions/*`; ghi kết quả vào `docs/audit.md` (2026-10-19)
 - [x] **P0-04 (P1)** Xác nhận cách chạy toàn bộ 19 file `test-*.js`; tích hợp CI GitHub Actions `.github/workflows/test.yml`; 19/19 test PASS (2026-11-03)
 - [~] **P0-05 (P1)** Xác minh từng mục phần A và P1. Agent đã xác minh bằng đọc code/19 test tự động. **Còn lại: Nghĩa chơi thử trên tablet/điện thoại của bé** rồi đổi thành `[x]` hoặc mở bug
 - [x] **P0-06 (P1)** Xác minh nút "Bố mẹ mở thêm 15 phút" (màn hình hết giờ) **có cổng PIN** qua `#parentPinModal`, không có lỗ hổng hoãn giờ (2026-10-27)
 - [x] **P0-07 (P1)** Liệt kê mọi request mạng khi chạy app; siết chặt CSP netlify.toml, 0 request ngoài trái phép (2026-10-20)
 - [x] **P0-08 (P2)** Xác định `netlify/functions` đang làm gì — Proxy TTS VieNeu, không có dữ liệu bé (2026-10-19)
-- [~] **P0-09 (KHẨN)** API key VieNeu: agent đã xóa khỏi toàn bộ code (2026-10-19). **Chưa xong cho tới khi Nghĩa:** thu hồi/xoay key tại VieNeu dashboard (key cũ từng nằm trong lịch sử git của repo public)
+- [x] **P0-09 (KHẨN)** API key VieNeu: agent đã xóa khỏi toàn bộ code (2026-10-19); Nghĩa xác nhận key cũ đã được thu hồi tại VieNeu dashboard (2026-12-02, kiểm chứng: chủ dự án xác nhận)
 - [x] **P0-10 (P1)** Báo cáo audit: đã thay bằng bản redacted, chỉ lưu tại `docs/audit.md`, đã xóa file cũ ở root (2026-10-20)
 - [x] **P0-11 (P2)** `server.js` mặc định phục vụ `index.html` (dòng 163–165); đã dọn sạch `test-local.html` (2026-10-20)
 - [ ] **P0-12 (P1)** Xác minh nguồn gốc/giấy phép trong `ASSETS.md` (repo public): font HPTapViet/HPCham, thư mục `audio/`, điều khoản VieNeu, sprite `img-*.js`, truyện. Chưa chắc → ghi `UNVERIFIED`, không đoán
@@ -174,6 +174,7 @@ Luật làm việc: xem `AGENTS.md`. Lộ trình: xem `PLAN.md`.
 | 2026-10-19 | — | Tạo `AGENTS.md`, `todo.md`, `PLAN.md` |
 | 2026-10-19/20 | P0-01…08, P1-00…P1-10 | Agent hoàn thành, 10/10 bộ test PASS; phần giao diện chờ Nghĩa thử thiết bị |
 | 2026-10-20 | P0-09 | Key đã xóa khỏi code; **chưa xác nhận đã thu hồi tại VieNeu** |
+| 2026-12-02 | P0-09, P0-02 | Chủ dự án xác nhận key VieNeu cũ đã thu hồi; tạo nhánh `feat/P0-02-baseline-tags`, gắn tag `v0-baseline` tại `452a7c9` và `p1-complete` tại `bca7976` |
 | 2026-10-20 | Q1, Q2 | Bé 4 tuổi, chưa rành chữ, đếm được 1–10 → đổi định vị 4–6 tuổi (P1-12), mỗi chặng ~3–4 tháng, thêm P3-10; Q2 chờ tên bộ sách |
 | 2026-10-20 | (khung tham chiếu) | Thêm khung Logic Lab (nguồn thương mại, chỉ tham khảo): 3 trụ cột, chủ đề, Toán 3 mảng → P3-11, P4-10…12, P5-07 |
 | 2026-10-20 | P5-01, P5-02 | Cổng phụ huynh SHA-256 + salt, bỏ hoàn toàn `prompt()`, modal #parentPinModal, xuất/nhập v2 bảo vệ 100% dữ liệu & KHÔNG xuất PIN; 11/11 bộ test PASS |

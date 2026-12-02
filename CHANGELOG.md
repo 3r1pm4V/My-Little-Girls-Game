@@ -6,6 +6,13 @@ Mọi thay đổi trong dự án được ghi nhận tại đây theo nguyên t�
 
 ## [Unreleased]
 
+### 2026-12-02
+- **chore(P0-09): Thu hồi API key VieNeu cũ**:
+  - Chủ dự án xác nhận key từng xuất hiện trong lịch sử Git của repo public đã được thu hồi tại VieNeu dashboard.
+- **chore(P0-02): Thiết lập baseline Git**:
+  - Tạo nhánh `feat/P0-02-baseline-tags` từ `main`.
+  - Gắn tag `v0-baseline` tại commit `452a7c9` và tag `p1-complete` tại commit `bca7976`.
+
 ### 2026-11-18
 - **fix(P4-AUDIT-FIX: Sửa Lỗi Câu Hỏi `letP`, Chặn `empty` & Tắt Giọng AI Còn Sót Trong `app.js`)**:
   - **Sửa câu hỏi sai nghĩa (`alphabet.js`)**: Trong `letP()`, sửa câu *"Chữ cái đầu tiên của bảng chữ cái là chữ gì nhỉ?"* thành *"Tên hình này bắt đầu bằng chữ cái gì nhỉ?"* để khớp với hình minh họa bất kỳ.
