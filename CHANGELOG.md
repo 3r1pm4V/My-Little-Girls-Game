@@ -7,6 +7,8 @@ Mọi thay đổi trong dự án được ghi nhận tại đây theo nguyên t�
 ## [Unreleased]
 
 ### 2026-12-02
+- **docs(P2-08): Thêm `README.md`**:
+  - Tạo `README.md` hướng dẫn chạy local (`node server.js`, `run-local.bat`), chạy bộ test (`test-*.js`, `test-sw-precache.js --fix`), quy trình thêm bài học/kỹ năng (`skills.js`, `activity.schema.json`, `ASSETS.md`) và deploy lên Netlify / static host.
 - **feat(P3-03, P3-04, P3-06, P3-07): Bộ máy học (Learning Engine) trong `progress.js`**:
   - Bổ sung `migrateLegacyProgress()` migrate an toàn từ dữ liệu cũ `st` sang `blg.progress.v2` (idempotent, giữ nguyên sao và huy hiệu).
   - Bổ sung ôn tập giãn cách Leitner (`+1`, `+3`, `+7`, `+14` ngày) với `leitnerBox`, `nextReview` và `getDueReviews()`; nếu ôn sai thì lùi về `learning` (`leitnerBox = 0`), không phạt.

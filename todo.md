@@ -80,7 +80,7 @@ Luật làm việc: xem `AGENTS.md`. Lộ trình: xem `PLAN.md`.
 - [x] **P2-06 (P2)** Module hóa `app.js`: tách trò chơi Đếm hình chọn số ra module độc lập `games/count-game.js`, nạp động dynamic `import()` kèm fallback `loadScriptTag` (2026-10-20)
 - [x] **P2-07 (P2)** Quản lý cache `sw.js` & precache âm thanh Chặng 0–1 & số 0–20: tự sinh version từ asset-hash (`test-sw-precache.js`), nạp precache `CORE` + `OPT` + `OPT_AUDIO`; gọt emoji trong `audio-map.js` (2026-10-20)
 - [~] **P2-07b (P2)** Sinh hàng loạt 157 file audio VieNeu TTS giọng Tưởng Vy cho Chặng 0–1, cập nhật 304 cặp khóa vào `audio-map.js`, tạo `test-required-audio.js` (2026-10-20) — chờ Nghĩa kiểm tra thực tế
-- [ ] **P2-08 (P3)** Thêm `README.md` (cách chạy, cách thêm bài, cách deploy)
+- [x] **P2-08 (P3)** Thêm `README.md` (cách chạy local, chạy test, thêm bài/kỹ năng/tài nguyên, cách deploy Netlify & static host) (2026-12-02, đọc code)
 - [ ] **P2-09 (P3)** Thêm lint nhẹ (ESLint cấu hình tối thiểu) chạy bằng `npx`, không đổi cách build
 - [ ] **P2-10 (P2)** `img-core.js` + `img-s.js` + `img-o.js` ≈ 4,3 MB ảnh base64 trong JS và `audio-map.js` ≈ 2.1 MB nạp đồng bộ: chuyển sang file thật/tải lazy
 
@@ -206,3 +206,5 @@ Luật làm việc: xem `AGENTS.md`. Lộ trình: xem `PLAN.md`.
 | 2026-11-18 | P4-AUDIT-FIX (Quiz Prompt, Empty Guard & Mute Remaining Games) | Sửa câu hỏi `letP()` trong `alphabet.js`, chặn chọn `"empty"` ở `cmp`/`cmpS`/`math10`, tắt nốt giọng AI & `🔊` ở `quiz()`/`fruitSlash`/`match`/`mem`; cập nhật `test-p1-streak-audio.js`; bump sw bhv-v164; 19/19 test PASS |
 
 | 2026-12-02 | P3-03, P3-04, P3-06, P3-07 | Mở rộng `progress.js`: migrate `st` sang `blg.progress.v2`, ôn giãn cách Leitner (+1/+3/+7/+14 ngày, `getDueReviews`), độ khó thích ứng (3 đúng tăng / 2 sai giảm + `needsHint`); bump sw `bhv-v166`; 21/21 test PASS |
+
+| 2026-12-02 | P2-08 (README.md) | Tạo `README.md` hướng dẫn chạy local (`server.js` / `run-local.bat`), chạy test, thêm bài học theo `skills.js` & `activity.schema.json`, và deploy Netlify/static host |
