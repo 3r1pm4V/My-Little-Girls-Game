@@ -7,6 +7,13 @@ Mọi thay đổi trong dự án được ghi nhận tại đây theo nguyên t�
 ## [Unreleased]
 
 ### 2026-12-31
+- **fix(P4-ICON-PROPORTION: Tối Ưu Tỉ Lệ Icon-First & Giảm Bớt Chữ Trên Mobile)**:
+  - **Phóng to & crop viền trắng thừa cho toàn bộ icon Claymorphism (`styles.css`)**: Bỏ khung nền trắng thừa bên ngoài `.kid-btn-icon-wrap`, dùng `overflow: hidden` + `transform: scale(1.22)` cho `.kid-btn-img` (`82–108px`) và `.game-cards .card .g-ico` (`74–92px`) để icon 3D nổi bật làm trung tâm.
+  - **Giảm chữ thừa & cân đối 1 dòng (`app.js`, `styles.css`)**:
+    - Đổi nhãn thẻ Trang chủ `"Trò chơi ôn tập"` → `"Trò chơi"`, đưa 3 nút đáy (`🏆 Sticker`, `👨‍👩‍👧 Phụ huynh`, `📲 Cài app`) lên **1 hàng ngang** gọn gàng.
+    - Rút gọn tiêu đề Góc Trò chơi thành `🎮 Trò chơi` (không bị cắt `...`), thu gọn 5 tab lọc (`Tất cả`, `Toán`, `Tư duy`, `Chữ`, `Vẽ`) vừa khít 1 màn hình không bị tràn cuộn, và thu gọn badge góc thẻ game thành pill nhỏ ở góc phải.
+  - **Service Worker**: Bump cache lên `bhv-v176` (`92963d2785249627`).
+
 - **feat(P4-CLAY-ICONS: Đồng Bộ Toàn Bộ 22 Icon 3D Claymorphism Từ Google Flow)**:
   - Tạo lại toàn bộ bộ icon sang phong cách 3D Claymorphism đồng nhất (256×256 PNG):
     - **Trang chủ & Điều hướng (5):** `home_letters.png`, `home_numbers.png`, `home_games.png`, `home_stories.png`, `btn_back_circle.png`.

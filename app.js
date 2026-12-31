@@ -1553,13 +1553,13 @@ function card(f,vis,vi,en,subject="default",grade=""){
   const safeVi = String(vi).replace(/'/g, "\\'");
   const gradeAttr = grade ? ` data-grade="${grade}"` : "";
   const badgeMap = {
-    math: '🔢 Toán',
-    logic: '🧠 Tư duy',
-    vietnamese: '🔤 Chữ & EQ',
-    creative: '🎨 Sáng tạo',
-    preschool: '🐣 3-4T',
-    kinder: '🎓 5-6T',
-    grade1: '🎒 6-7T'
+    math: 'Toán',
+    logic: 'Tư duy',
+    vietnamese: 'Chữ',
+    creative: 'Vẽ',
+    preschool: '3-4T',
+    kinder: '5-6T',
+    grade1: '6-7T'
   };
   const firstTag = grade ? String(grade).split(" ")[0] : "";
   const badgeText = badgeMap[firstTag] || '🎒 6-7T';
@@ -2003,7 +2003,7 @@ function home(){
           aria-label="${T("Trò chơi ôn tập", "Fun Games")}">
           <div class="kid-btn-icon-wrap"><img src="${I.home_games}" alt="Trò chơi" class="kid-btn-img"></div>
           <div class="kid-btn-text">
-            <div class="kid-btn-title">${T("Trò chơi ôn tập", "Fun Games")}</div>
+            <div class="kid-btn-title">${T("Trò chơi", "Games")}</div>
           </div>
         </button>
 
@@ -2975,10 +2975,10 @@ function renderGradeTabsHtml(){
   const g=(typeof window!=="undefined"&&window.__curGameGrade)||"all";
   return`<div class="grade-tabs-wrap">
     <button type="button" class="grade-tab ${g==='all'?'active':''}" onclick="filterGamesByGrade('all')">🌟 ${T("Tất cả","All")}</button>
-    <button type="button" class="grade-tab ${g==='math'?'active':''}" onclick="filterGamesByGrade('math')">🔢 ${T("Toán & Số","Math")}</button>
-    <button type="button" class="grade-tab ${g==='logic'?'active':''}" onclick="filterGamesByGrade('logic')">🧠 ${T("Tư duy & Giờ","Logic & Time")}</button>
-    <button type="button" class="grade-tab ${g==='vietnamese'?'active':''}" onclick="filterGamesByGrade('vietnamese')">🔤 ${T("Chữ & Kỹ năng","Words & EQ")}</button>
-    <button type="button" class="grade-tab ${g==='creative'?'active':''}" onclick="filterGamesByGrade('creative')">🎨 ${T("Vẽ & Vận động","Art & Play")}</button>
+    <button type="button" class="grade-tab ${g==='math'?'active':''}" onclick="filterGamesByGrade('math')">🔢 ${T("Toán","Math")}</button>
+    <button type="button" class="grade-tab ${g==='logic'?'active':''}" onclick="filterGamesByGrade('logic')">🧠 ${T("Tư duy","Logic")}</button>
+    <button type="button" class="grade-tab ${g==='vietnamese'?'active':''}" onclick="filterGamesByGrade('vietnamese')">🔤 ${T("Chữ","Words")}</button>
+    <button type="button" class="grade-tab ${g==='creative'?'active':''}" onclick="filterGamesByGrade('creative')">🎨 ${T("Vẽ","Art")}</button>
   </div>`;
 }
 
@@ -3122,7 +3122,7 @@ function games() {
     <div class="home-container games-home-container">
       ${kbc([{s:"home",t:T("Trang chủ","Home"),i:"🏠"},{t:T("Góc vui chơi ôn tập","Fun Games"),i:"🎮"}])}
       <div class="games-header-bar">
-        <h2 style="font-size:18px;margin:0">🎮 ${T("Trò chơi vui nhộn","Review Games & Fun")}</h2>
+        <h2 style="font-size:18px;margin:0" aria-label="Trò chơi vui nhộn">🎮 ${T("Trò chơi","Games")}</h2>
         <div style="display:inline-flex;align-items:center;gap:10px">
           <span class="games-page-badge" id="gamesPageBadge" style="display:none">1/2</span>
           <button class="pill on random-gift-pill" onclick="go('randomMixGame',true)">🎲 ${T("Hộp Quà Bất Ngờ","Play Random Mix")}</button>
