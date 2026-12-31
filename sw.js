@@ -1,6 +1,6 @@
-// asset-hash: 3d3b8d38f0c2f7d6
+// asset-hash: 8ba579f532642333
 // ↑ do `node test-sw-precache.js --fix` sinh ra; đừng sửa tay. Đổi bất kỳ file trong CORE/OPT mà chưa chạy --fix thì test sẽ ĐỎ.
-const C = "bhv-v166";
+const C = "bhv-v167";
 
 // Bắt buộc: thiếu 1 file là cài SW thất bại (addAll atomic) → test-sw-precache.js kiểm tra đủ & tồn tại.
 const CORE = [
@@ -457,14 +457,27 @@ function shouldCache(req, res) {
   return u.origin === self.location.origin && res.ok;
 }
 
+async function warmOptionalCaches() {
+  try {
+    const c = await caches.open(C);
+    const list = [...OPT, ...OPT_AUDIO];
+    const BATCH = 6;
+    for (let i = 0; i < list.length; i += BATCH) {
+      const chunk = list.slice(i, i + BATCH);
+      await Promise.all(chunk.map(async u => {
+        try {
+          const hit = await c.match(u);
+          if (!hit) await c.add(u);
+        } catch (e) {}
+      }));
+    }
+  } catch (e) {}
+}
+
 self.addEventListener("install", e => {
   e.waitUntil(
     caches.open(C)
-      .then(async c => {
-        await c.addAll(CORE);
-        await Promise.all(OPT.map(u => c.add(u).catch(() => {})));
-        await Promise.all(OPT_AUDIO.map(u => c.add(u).catch(() => {})));
-      })
+      .then(c => c.addAll(CORE))
       .then(() => self.skipWaiting())
   );
 });
@@ -475,13 +488,31 @@ self.addEventListener("activate", e => {
       .then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
+  warmOptionalCaches();
 });
 
 self.addEventListener("fetch", e => {
   const r = e.request;
   if (r.method !== "GET") return;
+  if (r.mode === "navigate") {
+    e.respondWith(
+      fetch(r)
+        .then(res => {
+          if (shouldCache(r, res)) {
+            const cp = res.clone();
+            caches.open(C).then(c => c.put(r, cp));
+          }
+          return res;
+        })
+        .catch(() =>
+          caches.match(r, { ignoreSearch: true })
+            .then(hit => hit || caches.match("index.html") || caches.match("./"))
+        )
+    );
+    return;
+  }
   e.respondWith(
-    caches.match(r, { ignoreSearch: r.mode === "navigate" }).then(hit =>
+    caches.match(r).then(hit =>
       hit ||
       fetch(r)
         .then(res => {
@@ -491,7 +522,7 @@ self.addEventListener("fetch", e => {
           }
           return res;
         })
-        .catch(() => (r.mode === "navigate" ? caches.match("index.html") : Response.error()))
+        .catch(() => Response.error())
     )
   );
 });

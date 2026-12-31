@@ -6,6 +6,14 @@ Mọi thay đổi trong dự án được ghi nhận tại đây theo nguyên t�
 
 ## [Unreleased]
 
+### 2026-12-31
+- **fix(P6-PWA-FIX: Khắc Phục Treo Cài Đặt PWA Trên Tablet Chrome & GitHub Pages)**:
+  - **Không chặn `install` bằng 529 request song song (`sw.js`)**: Chỉ `c.addAll(CORE)` (27 file cốt lõi) trong `install` để Service Worker cài đặt và `skipWaiting()` hoàn tất trong 1–2 giây.
+  - **Tải nền theo lô (`warmOptionalCaches`)**: Sau `activate`, âm thanh `OPT_AUDIO` và tài nguyên `OPT` được tải nền theo lô nhỏ **6 file/lần** (bỏ qua file đã có trong cache), tránh bị GitHub Pages rate-limit hoặc quá tải bộ nhớ trên tablet Android.
+  - **Network-First cho điều hướng trang (`r.mode === "navigate"`)**: Ưu tiên tải `index.html` mới khi có mạng và fallback mượt về cache khi mất mạng, tránh kẹt cache cũ.
+  - **Cập nhật đăng ký Service Worker (`index.html`)**: Đăng ký `./sw.js` với `scope: "./"` và ghi `console.warn` nếu có lỗi.
+  - **Service Worker & Kiểm thử**: Nâng cache lên `bhv-v167` (asset-hash `8ba579f532642333`).
+
 ### 2026-12-02
 - **docs(P2-08): Thêm `README.md`**:
   - Tạo `README.md` hướng dẫn chạy local (`node server.js`, `run-local.bat`), chạy bộ test (`test-*.js`, `test-sw-precache.js --fix`), quy trình thêm bài học/kỹ năng (`skills.js`, `activity.schema.json`, `ASSETS.md`) và deploy lên Netlify / static host.

@@ -153,6 +153,7 @@ Luật làm việc: xem `AGENTS.md`. Lộ trình: xem `PLAN.md`.
 - [x] **P6-06 (P2)** Tích hợp CI tự động: GitHub Actions workflow `.github/workflows/test.yml` chạy kiểm tra cú pháp và toàn bộ 19 test suites tự động khi push hoặc PR; test PASS 100% (2026-10-20)
 - [~] **P6-07 (P1)** Checklist release v1.0 & chuẩn bị tag v1.0: đã lập tài liệu `docs/release-v1.0-checklist.md`, sẵn sàng gắn tag `v1.0` sau khi thử thiết bị
 - [x] **P6-08 (P1)** Sửa lỗi cú pháp code (`img-s.js`, `styles.css`), dọn sạch 124 khóa trùng lặp/xung đột trong `audio-map.js`, tinh chỉnh lặp từ tiếng Việt trong UI (2026-10-26)
+- [x] **P6-PWA-FIX (P1)** Tối ưu cài đặt Service Worker trên Chrome tablet & GitHub Pages (`sw.js`, `index.html`): chỉ precache `CORE` trong `install`, chuyển `OPT`/`OPT_AUDIO` sang tải nền theo lô 6 file/lần sau `activate`, dùng Network-First cho `navigate` (`index.html`), và đăng ký `./sw.js` kèm log lỗi rõ ràng; bump cache `sw.js` bhv-v167 (2026-12-31)
 
 ---
 
@@ -208,3 +209,4 @@ Luật làm việc: xem `AGENTS.md`. Lộ trình: xem `PLAN.md`.
 | 2026-12-02 | P3-03, P3-04, P3-06, P3-07 | Mở rộng `progress.js`: migrate `st` sang `blg.progress.v2`, ôn giãn cách Leitner (+1/+3/+7/+14 ngày, `getDueReviews`), độ khó thích ứng (3 đúng tăng / 2 sai giảm + `needsHint`); bump sw `bhv-v166`; 21/21 test PASS |
 
 | 2026-12-02 | P2-08 (README.md) | Tạo `README.md` hướng dẫn chạy local (`server.js` / `run-local.bat`), chạy test, thêm bài học theo `skills.js` & `activity.schema.json`, và deploy Netlify/static host |
+| 2026-12-31 | P6-PWA-FIX (Tablet Chrome & GitHub Pages SW Fix) | Sửa `sw.js` chỉ chặn `install` cho 27 file `CORE`, tải nền `OPT`/`OPT_AUDIO` theo lô 6 file/lần sau `activate`, dùng Network-First cho `navigate`, cập nhật đăng ký `./sw.js` trong `index.html`; bump sw `bhv-v167`; 21/21 test PASS |
