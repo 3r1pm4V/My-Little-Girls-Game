@@ -7,6 +7,15 @@ Mọi thay đổi trong dự án được ghi nhận tại đây theo nguyên t�
 ## [Unreleased]
 
 ### 2026-12-31
+- **fix(P4-UIUX-POLISH: Hoàn Thiện Giao Diện Trang Chủ & Góc Trò Chơi Chuẩn Claymorphism Cho Điện Thoại)**:
+  - **Trang chủ (`styles.css`, `app.js`)**:
+    - Gỡ quy tắc ẩn `.kid-btn-text` trên màn hình `< 600px`, hiển thị rõ nhãn tiếng Việt to rõ (`Học chữ cái`, `Học số đếm`, `Trò chơi ôn tập`, `Truyện cổ tích`) và phóng to icon bên trong 4 thẻ chính (`68–92px`).
+    - Sửa lỗi nút Sticker ở thanh dưới cùng bị cắt chữ thành `"ticke"`: mở rộng chiều rộng linh hoạt (`width: auto; white-space: nowrap`) và bổ sung nhãn rõ ràng cho 3 nút `🏆 Sticker`, `👨‍👩‍👧 Phụ huynh`, `📲 Cài app`.
+  - **Góc Trò chơi (`styles.css`)**:
+    - Áp dụng nguyên tắc `Compact Label Overflow` từ `ui-ux-pro-max`: giữ thanh lọc độ tuổi (`.grade-tabs-wrap` / `.grade-tab`), nút `🎲 Hộp Quà Bất Ngờ` và badge `1 / 3` nằm gọn trên **1 dòng** không bị rớt chữ lộn xộn.
+    - Phóng to icon `.g-ico` (`64px`) và nhãn chữ (`15px`) trên các thẻ trò chơi mobile theo phong cách Claymorphism.
+  - **Service Worker**: Bump cache lên `bhv-v170` (`9c3fa71dfbada07b`).
+
 - **fix(P6-APK-UPDATE: Cho Phép Cài Đè APK Mới Lên Bản Cũ Trên Android)**:
   - **Cố định chữ ký keystore (`.github/workflows/build-apk.yml`)**:
     - Dùng `actions/cache@v4` lưu giữ cố định `~/.android/debug.keystore` giữa các lần build trên GitHub Actions (thay vì để runner tạo key ngẫu nhiên mới mỗi lần chạy gây lỗi *App not installed / xung đột chữ ký*).

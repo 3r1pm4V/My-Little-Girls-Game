@@ -2016,13 +2016,13 @@ function home(){
         <button class="pill home-parent-btn" onclick="go('gate')"
           title="${T("Phụ huynh", "Parents")}"
           aria-label="${T("Phụ huynh", "Parents")}">
-          👨‍👩‍👧${vState().k==="no"?" ⚠":""}
+          <span>👨‍👩‍👧</span><span>${lang === "vi" ? "Phụ huynh" : "Parents"}</span>${vState().k==="no"?" ⚠":""}
         </button>
         ${!isStandalone() ? `
           <button class="pill home-pwa-btn" id="pwa-btn" onclick="triggerPWAInstall()"
             title="${T("Cài ứng dụng", "Install App")}"
             aria-label="${T("Cài ứng dụng", "Install App")}">
-            📲
+            <span>📲</span><span>${lang === "vi" ? "Cài app" : "Install"}</span>
           </button>
         ` : ""}
       </div>
