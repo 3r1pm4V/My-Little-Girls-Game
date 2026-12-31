@@ -4850,20 +4850,20 @@ main:has(.story-box) {
   }
   .cr-coloring-row {
     flex-wrap: nowrap !important;
-    align-items: center !important;
+    align-items: flex-start !important;
     justify-content: center !important;
-    gap: 24px !important;
-    max-height: calc(100vh - 120px) !important;
-    max-height: calc(100dvh - 120px) !important;
+    gap: 18px !important;
   }
   #crSvgCanvas, #crGlowCanvasWrap {
-    width: min(65vw, calc(100vh - 120px), 580px) !important;
-    height: min(65vw, calc(100vh - 120px), 580px) !important;
-    max-height: calc(100vh - 120px) !important;
-    border-radius: 28px !important;
+    width: min(56vw, calc(100dvh - 115px), 560px) !important;
+    height: min(56vw, calc(100dvh - 115px), 560px) !important;
+    max-height: calc(100dvh - 115px) !important;
+    border-radius: 26px !important;
   }
   .cr-coloring-sidebar {
-    width: 220px !important;
+    width: 230px !important;
+    max-height: calc(100dvh - 112px) !important;
+    overflow-y: auto !important;
     flex-shrink: 0 !important;
   }
 }
@@ -5130,5 +5130,161 @@ main:has(.story-box) {
   .rv-half-piece, .rv-cutout-piece, .rv-shadow-piece, .rv-shape-piece {
     width: clamp(46px, 13vh, 60px) !important;
     height: clamp(46px, 13vh, 60px) !important;
+  }
+}
+
+/* Mobile Portrait: Xưởng vẽ & Tô màu gọn gàng, tối đa không gian vẽ */
+@media (max-width: 640px) and (orientation: portrait) {
+  #crColoringWrap, #crGlowWrap {
+    padding: 2px 8px 8px !important;
+    gap: 6px !important;
+  }
+  .cr-top-bar {
+    gap: 6px !important;
+    margin: 0 auto 2px !important;
+    justify-content: center !important;
+  }
+  .cr-top-bar .chips {
+    gap: 6px !important;
+  }
+  .cr-top-bar .chips .pill {
+    min-height: 36px !important;
+    padding: 4px 10px !important;
+    font-size: 13px !important;
+    white-space: nowrap !important;
+  }
+  .cr-pic-nav-bar {
+    width: 100% !important;
+    gap: 6px !important;
+  }
+  .cr-nav-arrow {
+    min-width: 38px !important;
+    min-height: 38px !important;
+    padding: 4px 8px !important;
+    font-size: 14px !important;
+  }
+  .cr-pic-dropdown-wrap {
+    flex: 1 1 auto !important;
+    max-width: none !important;
+    min-width: 0 !important;
+  }
+  .cr-pic-dropdown {
+    min-height: 38px !important;
+    font-size: 13.5px !important;
+    width: 100% !important;
+  }
+  .cr-glow-subtitle {
+    display: none !important;
+  }
+  .cr-coloring-row {
+    gap: 8px !important;
+  }
+  #crSvgCanvas, #crGlowCanvasWrap {
+    width: min(88vw, calc(100dvh - 355px), 340px) !important;
+    height: min(88vw, calc(100dvh - 355px), 340px) !important;
+    border-radius: 20px !important;
+  }
+  .cr-coloring-sidebar {
+    width: 100% !important;
+    max-width: 400px !important;
+    gap: 6px !important;
+  }
+  .cr-tool-card {
+    padding: 6px 10px !important;
+    gap: 4px !important;
+    border-radius: 16px !important;
+  }
+  .cr-tool-label {
+    font-size: 11px !important;
+  }
+  .cr-color-picker-trigger, .cr-eraser-btn, .cr-brush-btn {
+    min-height: 40px !important;
+    font-size: 13px !important;
+    padding: 4px 10px !important;
+  }
+  .cr-sub-btn, .cr-done-btn {
+    min-height: 42px !important;
+    font-size: 13.5px !important;
+    padding: 6px 10px !important;
+    white-space: nowrap !important;
+  }
+}
+
+/* Mobile Landscape: 1 hàng header gọn + không chồng lấn sidebar */
+@media (max-height: 540px) and (orientation: landscape) {
+  .cr-top-bar {
+    flex-wrap: nowrap !important;
+    justify-content: space-between !important;
+    gap: 6px !important;
+    margin: 0 auto 4px !important;
+  }
+  .cr-top-bar .chips {
+    flex-wrap: nowrap !important;
+    gap: 4px !important;
+  }
+  .cr-top-bar .chips .pill {
+    min-height: 34px !important;
+    padding: 3px 9px !important;
+    font-size: 12.5px !important;
+    white-space: nowrap !important;
+  }
+  .cr-pic-nav-bar {
+    gap: 4px !important;
+    min-width: 0 !important;
+  }
+  .cr-nav-arrow {
+    min-width: 34px !important;
+    min-height: 34px !important;
+    padding: 2px 6px !important;
+    font-size: 13px !important;
+  }
+  .cr-pic-dropdown-wrap {
+    max-width: min(38vw, 230px) !important;
+  }
+  .cr-pic-dropdown {
+    min-height: 34px !important;
+    font-size: 13px !important;
+    padding: 2px 28px 2px 10px !important;
+  }
+  .cr-glow-subtitle {
+    display: none !important;
+  }
+  .cr-coloring-row {
+    flex-wrap: nowrap !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    gap: 12px !important;
+    max-height: none !important;
+  }
+  #crSvgCanvas, #crGlowCanvasWrap {
+    width: min(50vw, calc(100dvh - 102px), 420px) !important;
+    height: min(50vw, calc(100dvh - 102px), 420px) !important;
+    border-radius: 20px !important;
+  }
+  .cr-coloring-sidebar {
+    width: min(42vw, 250px) !important;
+    max-height: calc(100dvh - 98px) !important;
+    overflow-y: auto !important;
+    gap: 6px !important;
+    flex-shrink: 0 !important;
+  }
+  .cr-tool-card {
+    padding: 6px 8px !important;
+    gap: 4px !important;
+    border-radius: 14px !important;
+  }
+  .cr-tool-label {
+    font-size: 10.5px !important;
+  }
+  .cr-color-picker-trigger, .cr-eraser-btn, .cr-brush-btn {
+    min-height: 36px !important;
+    font-size: 12.5px !important;
+    padding: 3px 8px !important;
+  }
+  .cr-sub-btn, .cr-done-btn {
+    min-height: 38px !important;
+    font-size: 12.5px !important;
+    padding: 4px 8px !important;
+    white-space: nowrap !important;
   }
 }

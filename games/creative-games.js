@@ -510,10 +510,7 @@
               </select>
             </div>
             <button type="button" class="pill cr-nav-arrow" id="crNextPicNavBtn" aria-label="${_T("Tranh tiếp", "Next picture")}" title="${_T("Tranh tiếp", "Next picture")}">▶</button>
-            <button type="button" class="pill cr-speak-btn" id="crSpeakTitleBtn" aria-label="${_T("Nghe tên tranh", "Hear title")}" title="${_T("Bấm để nghe đọc tên tranh", "Hear picture name")}">🔊</button>
           </div>
-
-          ${renderCreativeHeaderBadge(artState.round)}
         </div>
 
         <div id="crResumeBanner" style="display:none;background:#fef9c3;border:2px solid #facc15;border-radius:18px;padding:6px 14px;text-align:center;font-weight:800;color:#854d0e;margin:2px auto 6px">
@@ -805,16 +802,6 @@
       });
     }
 
-    const speakTitleBtn = wrap.querySelector("#crSpeakTitleBtn");
-    if (speakTitleBtn) {
-      speakTitleBtn.addEventListener("click", () => {
-        _sfxTap();
-        if (typeof window !== "undefined" && window.say) {
-          window.say(pic.titleVi, pic.titleEn);
-        }
-      });
-    }
-
     // Quản lý Modal Chọn Màu (Color Selector Popover)
     const modal = wrap.querySelector("#crPaletteModal");
     const openBtn = wrap.querySelector("#crColorPickerBtn");
@@ -966,8 +953,7 @@
             <button type="button" class="pill" onclick="window.artStudioGame('color')" style="min-height:44px;font-weight:800">🖍️ ${_T("Tô màu", "Hand Color")}</button>
             <button type="button" class="pill on" onclick="window.artStudioGame('glow')" style="min-height:44px;font-weight:800">✨ ${_T("Bút phát sáng", "Glow Pen")}</button>
           </div>
-          <div style="font-size:16px;font-weight:800;color:#38bdf8">✨ ${_T("Vẽ tia sáng thần kỳ", "Magical Neon Glow")}</div>
-          ${renderCreativeHeaderBadge(artState.round)}
+          <div class="cr-glow-subtitle" style="font-size:15px;font-weight:800;color:#38bdf8">✨ ${_T("Vẽ tia sáng thần kỳ", "Magical Neon Glow")}</div>
         </div>
 
         <div class="cr-coloring-row">

@@ -7,6 +7,15 @@ Mọi thay đổi trong dự án được ghi nhận tại đây theo nguyên t�
 ## [Unreleased]
 
 ### 2026-12-31
+- **fix(P4-ART-MOBILE: Tối Ưu Giao Diện Tô Màu & Bút Phát Sáng Trên Điện Thoại Dọc / Ngang)**:
+  - **Thu gọn thanh điều hướng trên cùng (`games/creative-games.js`, `styles.css`)**:
+    - Gỡ bỏ nút loa `🔊` (`#crSpeakTitleBtn`) và badge `⭐ Lượt` khỏi `.cr-top-bar` để giải phóng không gian cho khung vẽ (trước đây bị rớt 3 hàng trên điện thoại dọc).
+    - Trên điện thoại xoay ngang (`max-height: 540px`), `.cr-top-bar` nằm gọn trên **1 hàng duy nhất**.
+  - **Sửa triệt để lỗi thanh công cụ đè lên thanh điều hướng khi xoay ngang (`styles.css`)**:
+    - Bỏ `max-height: calc(100dvh - 120px)` + `align-items: center` trên `.cr-coloring-row` (nguyên nhân làm `.cr-coloring-sidebar` bị đẩy tràn lên che mất nút `▶` và phần trên); chuyển sang `align-items: flex-start` kèm `overflow-y: auto` an toàn cho sidebar.
+    - Đặt `white-space: nowrap` cho các nút *Hoàn tác*, *Tô lại*, *Xong rồi!* để không bị rớt chữ 2 dòng.
+  - **Service Worker**: Bump cache lên `bhv-v169` (`b94d2ebbe2696126`).
+
 - **feat(P6-APK-CI: Đóng Gói Android APK Offline Bằng Capacitor & GitHub Actions)**:
   - **Cấu hình Capacitor cô lập trong `android-app/` (`package.json`, `capacitor.config.json`)**: Giữ nguyên web thuần không cần build ở thư mục gốc (`appId: com.behocvui.app`, `appName: Bé học vui`).
   - **Workflow `.github/workflows/build-apk.yml`**: Tự động gom toàn bộ HTML/CSS/JS/ảnh/font/433 audio vào `android-app/www/`, tạo project Android, gắn icon `icon-192.png`/`icon-512.png`, build ra file `be-hoc-vui-android.apk` (upload lên GitHub Actions Artifacts và đính kèm Release khi push tag `v*`).
