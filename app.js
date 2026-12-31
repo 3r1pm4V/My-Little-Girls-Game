@@ -1547,7 +1547,18 @@ function card(f,vis,vi,en,subject="default",grade=""){
   const cls = subject !== "default" ? `card card-${subject}` : "card";
   const safeVi = String(vi).replace(/'/g, "\\'");
   const gradeAttr = grade ? ` data-grade="${grade}"` : "";
-  const gradeBadge = grade ? `<span class="card-grade-badge badge-${grade}">${grade === 'preschool' ? '🐣 3-4T' : grade === 'kinder' ? '🎓 5-6T' : '🎒 6-7T'}</span>` : "";
+  const badgeMap = {
+    math: '🔢 Toán',
+    logic: '🧠 Tư duy',
+    vietnamese: '🔤 Chữ & EQ',
+    creative: '🎨 Sáng tạo',
+    preschool: '🐣 3-4T',
+    kinder: '🎓 5-6T',
+    grade1: '🎒 6-7T'
+  };
+  const firstTag = grade ? String(grade).split(" ")[0] : "";
+  const badgeText = badgeMap[firstTag] || '🎒 6-7T';
+  const gradeBadge = grade ? `<span class="card-grade-badge badge-${firstTag}">${badgeText}</span>` : "";
   return`<button class="${cls}"${gradeAttr} onclick="go('${f}')" onpointerdown="speakCardTitle('${safeVi}')">${gradeBadge}<div class="vis">${vis}</div><span>${T(vi,en)}</span></button>`;
 }
 function speakCardTitle(vi){
@@ -2959,9 +2970,10 @@ function renderGradeTabsHtml(){
   const g=(typeof window!=="undefined"&&window.__curGameGrade)||"all";
   return`<div class="grade-tabs-wrap">
     <button type="button" class="grade-tab ${g==='all'?'active':''}" onclick="filterGamesByGrade('all')">🌟 ${T("Tất cả","All")}</button>
-    <button type="button" class="grade-tab ${g==='preschool'?'active':''}" onclick="filterGamesByGrade('preschool')">🐣 ${T("Mầm non 3-4T","Preschool")}</button>
-    <button type="button" class="grade-tab ${g==='kinder'?'active':''}" onclick="filterGamesByGrade('kinder')">🎓 ${T("Mẫu giáo 5-6T","Kinder")}</button>
-    <button type="button" class="grade-tab ${g==='grade1'?'active':''}" onclick="filterGamesByGrade('grade1')">🎒 ${T("Tiền TH 6-7T","Grade 1")}</button>
+    <button type="button" class="grade-tab ${g==='math'?'active':''}" onclick="filterGamesByGrade('math')">🔢 ${T("Toán & Số","Math")}</button>
+    <button type="button" class="grade-tab ${g==='logic'?'active':''}" onclick="filterGamesByGrade('logic')">🧠 ${T("Tư duy & Giờ","Logic & Time")}</button>
+    <button type="button" class="grade-tab ${g==='vietnamese'?'active':''}" onclick="filterGamesByGrade('vietnamese')">🔤 ${T("Chữ & Kỹ năng","Words & EQ")}</button>
+    <button type="button" class="grade-tab ${g==='creative'?'active':''}" onclick="filterGamesByGrade('creative')">🎨 ${T("Vẽ & Vận động","Art & Play")}</button>
   </div>`;
 }
 
@@ -3115,19 +3127,24 @@ function games() {
       <div class="games-stage-wrap" id="gamesStageWrap">
         <button type="button" class="games-side-nav-btn games-prev-btn" id="gamesPrevBtn" aria-label="${T("Trang trước","Previous")}" title="${T("Trang trước","Previous")}"><span class="games-side-nav-icon">◀</span></button>
         <div class="cards game-cards" id="gamesCardGrid">
-          ${card("countGame",`<img src="${I.game_count}" class="g-ico">`,"Đếm hình","Count","game","preschool")}
-          ${card("bubbleGame",`<img src="${I.game_bubble}" class="g-ico">`,"Bắt bóng","Bubble","game","kinder")}
-          ${card("match",`<img src="${I.game_match}" class="g-ico">`,"Ghép chữ","Match","vietnamese","kinder grade1")}
-          ${card("mis",`<img src="${I.game_missing}" class="g-ico">`,"Thiếu số","Missing","math","kinder grade1")}
-          ${card("mem",`<img src="${I.game_memory}" class="g-ico">`,"Lật thẻ","Memory","game","kinder")}
-          ${card("cmpS",`<img src="${I.game_compare}" class="g-ico">`,"So sánh","Compare","math","grade1")}
-          ${card("pairMatchGame",`<img src="${I.game_pair_link}" class="g-ico">`,"Ghép đôi quen thuộc","Pair Match","logic","preschool")}
-          ${card("colorShapeGame",`<img src="${I.game_color_shape}" class="g-ico">`,"Giỏ màu & Hình dạng","Colors & Shapes","game","preschool")}
-          ${card("puzzleGame",`<img src="${I.game_puzzle}" class="g-ico">`,"Ghép tranh & Hình bóng","Picture & Shadow Puzzle","logic","preschool")}
-          ${card("sizeCompareGame",`<img src="${I.game_size_compare}" class="g-ico">`,"To nhỏ & Đếm so sánh","Big/Small & Compare","math","preschool")}
-          ${card("oddSpotGame",`<img src="${I.game_odd_spot}" class="g-ico">`,"Tinh mắt Tìm khác biệt","Odd One Out & Patterns","logic","kinder preschool")}
-          ${card("fruitSlash",`<img src="${I.game_fruit_slash}" class="g-ico">`,"Chém trái cây","Fruit Slash","game","kinder")}
-          ${card("artStudioGame",`<img src="${I.game_art_studio}" class="g-ico">`,"Tô màu & Bút phát sáng","Coloring & Glow Pen","game","preschool")}
+          ${card("countGame",`<img src="${I.game_count}" class="g-ico">`,"Đếm hình","Count","math","math")}
+          ${card("numberBondGame",`<b style="font-size:46px">🔢</b>`,"Tách & Gộp số","Number Bonds","math","math")}
+          ${card("mis",`<img src="${I.game_missing}" class="g-ico">`,"Thiếu số","Missing","math","math")}
+          ${card("cmpS",`<img src="${I.game_compare}" class="g-ico">`,"So sánh","Compare","math","math")}
+          ${card("bubbleGame",`<img src="${I.game_bubble}" class="g-ico">`,"Bắt bóng","Bubble","vietnamese","vietnamese")}
+          ${card("match",`<img src="${I.game_match}" class="g-ico">`,"Ghép chữ","Match","vietnamese","vietnamese")}
+          ${card("mem",`<img src="${I.game_memory}" class="g-ico">`,"Lật thẻ","Memory","vietnamese","vietnamese")}
+          ${card("sizeCompareGame",`<img src="${I.game_size_compare}" class="g-ico">`,"To nhỏ & Đếm so sánh","Big/Small & Compare","math","math")}
+          ${card("spatialGame",`<b style="font-size:46px">🧭</b>`,"Vị trí không gian","Spatial Position","logic","logic")}
+          ${card("clockTimeGame",`<b style="font-size:46px">⏰</b>`,"Xem giờ & Thời gian","Clock & Time","logic","logic")}
+          ${card("puzzleGame",`<img src="${I.game_puzzle}" class="g-ico">`,"Ghép tranh & Hình bóng","Picture & Shadow Puzzle","logic","logic")}
+          ${card("pairMatchGame",`<img src="${I.game_pair_link}" class="g-ico">`,"Ghép đôi quen thuộc","Pair Match","logic","logic")}
+          ${card("colorShapeGame",`<img src="${I.game_color_shape}" class="g-ico">`,"Giỏ màu & Hình dạng","Colors & Shapes","logic","logic")}
+          ${card("oddSpotGame",`<img src="${I.game_odd_spot}" class="g-ico">`,"Tinh mắt Tìm khác biệt","Odd One Out & Patterns","logic","logic")}
+          ${card("toneGame",`<b style="font-size:46px">🎵</b>`,"6 Dấu thanh vui","Vietnamese Tones","vietnamese","vietnamese")}
+          ${card("lifeSkillsGame",`<b style="font-size:46px">💖</b>`,"Cảm xúc & Kỹ năng","Emotions & Skills","vietnamese","vietnamese")}
+          ${card("artStudioGame",`<img src="${I.game_art_studio}" class="g-ico">`,"Tô màu & Bút phát sáng","Coloring & Glow Pen","game","creative")}
+          ${card("fruitSlash",`<img src="${I.game_fruit_slash}" class="g-ico">`,"Chém trái cây","Fruit Slash","game","creative")}
         </div>
         <button type="button" class="games-side-nav-btn games-next-btn" id="gamesNextBtn" aria-label="${T("Trang sau","Next")}"><span class="games-side-nav-icon">▶</span></button>
       </div>
@@ -6852,6 +6869,11 @@ const V={
   get tenFrameGame(){return()=>go("games");},
   get pairLinkGridGame(){return(typeof window!=="undefined"&&window.pairMatchGame)||(typeof globalThis!=="undefined"&&globalThis.pairMatchGame)||(()=>go("games"));},
   get pairMatchGame(){return(typeof window!=="undefined"&&window.pairMatchGame)||(typeof globalThis!=="undefined"&&globalThis.pairMatchGame)||(()=>go("games"));},
+  get spatialGame(){return(typeof window!=="undefined"&&window.spatialGame)||(typeof globalThis!=="undefined"&&globalThis.spatialGame);},
+  get numberBondGame(){return(typeof window!=="undefined"&&window.numberBondGame)||(typeof globalThis!=="undefined"&&globalThis.numberBondGame);},
+  get clockTimeGame(){return(typeof window!=="undefined"&&window.clockTimeGame)||(typeof globalThis!=="undefined"&&globalThis.clockTimeGame);},
+  get toneGame(){return(typeof window!=="undefined"&&window.toneGame)||(typeof globalThis!=="undefined"&&globalThis.toneGame);},
+  get lifeSkillsGame(){return(typeof window!=="undefined"&&window.lifeSkillsGame)||(typeof globalThis!=="undefined"&&globalThis.lifeSkillsGame);},
   get mathSumGame(){return()=>go("games");},
   get animalPathGame(){return()=>go("games");},
   match,mem,trace,gate,parent,rec:recS,

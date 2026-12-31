@@ -7,6 +7,17 @@ Mọi thay đổi trong dự án được ghi nhận tại đây theo nguyên t�
 ## [Unreleased]
 
 ### 2026-12-31
+- **feat(P4-PREPRIMARY-PACK: Bổ Sung Bộ 5 Trò Chơi Tiền Tiểu Học & Phân Nhóm Chủ Đề Trực Quan)**:
+  - **Module Toán & Tư duy Tiền tiểu học (`games/preprimary-math.js`)**:
+    - `spatialGame` (*Vị trí không gian*): 6 cảnh SVG kết hợp ảnh con vật/đồ vật 3D cho bé phân biệt *Ở trên / Ở dưới / Ở trong / Ở ngoài / Bên trái / Bên phải*.
+    - `numberBondGame` (*Tách & Gộp số 5–10*): Sơ đồ tách–gộp trực quan kèm hình minh họa để bé đếm và điền phần còn thiếu hoặc tổng gộp.
+    - `clockTimeGame` (*Xem giờ & Thời gian*): Đồng hồ kim SVG xem giờ đúng 1–12 giờ và các tình huống nhận biết *Buổi sáng / Buổi trưa / Buổi chiều / Buổi tối*.
+  - **Module Tiếng Việt & Kỹ năng sống (`games/preprimary-life.js`)**:
+    - `toneGame` (*6 Dấu thanh vui*): Nhận diện Sắc, Huyền, Hỏi, Ngã, Nặng bằng thẻ dấu phóng đại và ghép đúng từ có dấu với hình minh họa (không dùng giọng AI).
+    - `lifeSkillsGame` (*Cảm xúc & Kỹ năng sống*): 8 tình huống EQ, lễ phép (cảm ơn/xin lỗi), an toàn (người lạ/ổ điện) và nề nếp (cất đồ chơi/rửa tay).
+  - **Phân nhóm Góc Trò chơi trực quan (`app.js`, `styles.css`)**: Chia 18 trò chơi thành 4 tab chủ đề rõ ràng (*Toán & Số*, *Tư duy & Giờ*, *Chữ & Kỹ năng*, *Vẽ & Vận động*).
+  - **Kiểm thử & Service Worker**: Thêm `test-preprimary-games.js`, precache vào `sw.js` `CORE` (`bhv-v172`).
+
 - **feat(P4-UI-OVERHAUL: Đại Trùng Tu Giao Diện Claymorphism Trên Nền Sáng Tối Giản `#EFF6FF`)**:
   - **Nền sáng tối giản (`styles.css`)**: Chuyển nền sang gradient trắng–xanh nhạt tinh gọn (`#FFFFFF → #EFF6FF → #E0F2FE`) và tắt lớp ảnh nền `bg.webp` (`body::before { display: none }`) để các thẻ màu nổi bật và dễ nhìn hơn.
   - **Hệ thống màu & Typography (`:root`)**: Chuẩn hóa Learning Blue (`#2563EB`), Play Yellow (`#F59E0B`), Fun Pink (`#EC4899`), chữ tương phản cao `#0F172A` trên nền trắng/sáng.
