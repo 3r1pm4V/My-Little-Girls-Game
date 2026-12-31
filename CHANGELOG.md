@@ -7,6 +7,12 @@ Mọi thay đổi trong dự án được ghi nhận tại đây theo nguyên t�
 ## [Unreleased]
 
 ### 2026-12-31
+- **fix(P6-APK-UPDATE: Cho Phép Cài Đè APK Mới Lên Bản Cũ Trên Android)**:
+  - **Cố định chữ ký keystore (`.github/workflows/build-apk.yml`)**:
+    - Dùng `actions/cache@v4` lưu giữ cố định `~/.android/debug.keystore` giữa các lần build trên GitHub Actions (thay vì để runner tạo key ngẫu nhiên mới mỗi lần chạy gây lỗi *App not installed / xung đột chữ ký*).
+    - Hỗ trợ thêm ký bản Release lâu dài bằng `apksigner` nếu cấu hình GitHub Secrets (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASS`, `ANDROID_KEYSTORE_ALIAS`, `ANDROID_KEYSTORE_PASS`).
+  - **Tự động tăng `versionCode`**: Cập nhật `versionCode` theo `${{ github.run_number }}` và `versionName` theo `"1.0.${{ github.run_number }}"` để Android luôn nhận diện bản mới hơn.
+
 - **fix(P4-ART-MOBILE: Tối Ưu Giao Diện Tô Màu & Bút Phát Sáng Trên Điện Thoại Dọc / Ngang)**:
   - **Thu gọn thanh điều hướng trên cùng (`games/creative-games.js`, `styles.css`)**:
     - Gỡ bỏ nút loa `🔊` (`#crSpeakTitleBtn`) và badge `⭐ Lượt` khỏi `.cr-top-bar` để giải phóng không gian cho khung vẽ (trước đây bị rớt 3 hàng trên điện thoại dọc).
