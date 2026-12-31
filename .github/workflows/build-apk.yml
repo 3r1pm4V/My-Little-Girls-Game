@@ -13,6 +13,8 @@ on:
 jobs:
   build-apk:
     runs-on: ubuntu-latest
+    env:
+      HAS_CUSTOM_KS: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
 
     steps:
       - name: Checkout repository
@@ -30,14 +32,14 @@ jobs:
           java-version: '17'
 
       - name: Cache persistent Android debug keystore
-        if: secrets.ANDROID_KEYSTORE_BASE64 == ''
+        if: env.HAS_CUSTOM_KS != 'true'
         uses: actions/cache@v4
         with:
           path: ~/.android/debug.keystore
           key: android-debug-keystore-v1
 
       - name: Ensure debug keystore exists when no custom secret is set
-        if: secrets.ANDROID_KEYSTORE_BASE64 == ''
+        if: env.HAS_CUSTOM_KS != 'true'
         run: |
           mkdir -p ~/.android
           if [ ! -f ~/.android/debug.keystore ]; then
@@ -87,7 +89,7 @@ jobs:
         working-directory: android-app/android
         run: |
           chmod +x gradlew
-          if [ "${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}" = "true" ]; then
+          if [ "$HAS_CUSTOM_KS" = "true" ]; then
             ./gradlew assembleRelease --no-daemon
           else
             ./gradlew assembleDebug --no-daemon
