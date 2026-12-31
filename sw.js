@@ -1,6 +1,6 @@
-// asset-hash: 9c3fa71dfbada07b
+// asset-hash: d347ccfb982f22d8
 // ↑ do `node test-sw-precache.js --fix` sinh ra; đừng sửa tay. Đổi bất kỳ file trong CORE/OPT mà chưa chạy --fix thì test sẽ ĐỎ.
-const C = "bhv-v170";
+const C = "bhv-v171";
 
 // Bắt buộc: thiếu 1 file là cài SW thất bại (addAll atomic) → test-sw-precache.js kiểm tra đủ & tồn tại.
 const CORE = [

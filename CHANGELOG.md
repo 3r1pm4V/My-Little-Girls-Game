@@ -7,6 +7,13 @@ Mọi thay đổi trong dự án được ghi nhận tại đây theo nguyên t�
 ## [Unreleased]
 
 ### 2026-12-31
+- **feat(P4-UI-OVERHAUL: Đại Trùng Tu Giao Diện Claymorphism Trên Nền Sáng Tối Giản `#EFF6FF`)**:
+  - **Nền sáng tối giản (`styles.css`)**: Chuyển nền sang gradient trắng–xanh nhạt tinh gọn (`#FFFFFF → #EFF6FF → #E0F2FE`) và tắt lớp ảnh nền `bg.webp` (`body::before { display: none }`) để các thẻ màu nổi bật và dễ nhìn hơn.
+  - **Hệ thống màu & Typography (`:root`)**: Chuẩn hóa Learning Blue (`#2563EB`), Play Yellow (`#F59E0B`), Fun Pink (`#EC4899`), chữ tương phản cao `#0F172A` trên nền trắng/sáng.
+  - **Header gọn & đồng bộ Claymorphism**: Thu gọn nút Quay lại trên điện thoại (ẩn `.bk-lbl` thừa), chuẩn hóa viền/bóng nổi 3D cho `<header>`, `.stars`, `.badge-btn`, `.k-bc-back`, `.hero-box`.
+  - **Đồng bộ thẻ 3D Claymorphism toàn app**: Cập nhật hiệu ứng nổi 3D mềm & phản hồi nhấn (`translateY(4px)`) đồng nhất cho 4 thẻ Trang chủ, `.card`, `.story-item`, `.act-card`, các bảng mini-game (`.rv-*`), thanh nhiệm vụ (`.rv-prompt`, `.rv-ribbon-blue`) và Khu phụ huynh (`.parent-card`, `.settings-group`, `.pin-box`).
+  - **Service Worker**: Bump cache lên `bhv-v171` (`d347ccfb982f22d8`).
+
 - **fix(P4-UIUX-POLISH: Hoàn Thiện Giao Diện Trang Chủ & Góc Trò Chơi Chuẩn Claymorphism Cho Điện Thoại)**:
   - **Trang chủ (`styles.css`, `app.js`)**:
     - Gỡ quy tắc ẩn `.kid-btn-text` trên màn hình `< 600px`, hiển thị rõ nhãn tiếng Việt to rõ (`Học chữ cái`, `Học số đếm`, `Trò chơi ôn tập`, `Truyện cổ tích`) và phóng to icon bên trong 4 thẻ chính (`68–92px`).

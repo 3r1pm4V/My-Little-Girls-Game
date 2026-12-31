@@ -25,20 +25,20 @@
 .trace-sample-letter{font-family:"HPTapViet",cursive,sans-serif;font-size:42px;line-height:1;color:#184a86}
 .trace-picker button{font-family:"HPTapViet",sans-serif!important;font-size:var(--font-lg)!important;font-weight:700!important}
 :root{
-  /* Màu sắc chủ đạo (Primary) */
-  --primary: #0284c7;
-  --primary-dark: #0369a1;
-  --primary-light: #e0f2fe;
-  --primary-bg: #f0f9ff;
-  --primary-border: #7dd3fc;
-  --primary-focus: rgba(2, 132, 199, 0.3);
+  /* Màu sắc chủ đạo (Primary — Claymorphism Learning Blue) */
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --primary-light: #dbeafe;
+  --primary-bg: #eff6ff;
+  --primary-border: #93c5fd;
+  --primary-focus: rgba(37, 99, 235, 0.32);
 
-  /* Màu điểm nhấn (Accent) */
-  --accent: #ff7aa8;
-  --accent-hover: #f43f5e;
-  --accent-dark: #db2777;
-  --accent-orange: #ffb347;
-  --accent-orange-dark: #ea580c;
+  /* Màu điểm nhấn (Accent — Fun Pink & Play Yellow) */
+  --accent: #ec4899;
+  --accent-hover: #db2777;
+  --accent-dark: #be185d;
+  --accent-orange: #f59e0b;
+  --accent-orange-dark: #d97706;
 
   /* Màu trạng thái thành công (Success) */
   --success: #4cc36b;
@@ -66,22 +66,22 @@
   --font-2xl: 32px;
   --font-3xl: 40px;
 
-  /* Tương thích ngược & giao diện nền */
-  --bg: #d9f1ff;
-  --card: #fff;
-  --ink: #4a2f6b;
+  /* Tương thích ngược & giao diện nền sáng tối giản */
+  --bg: #eff6ff;
+  --card: #ffffff;
+  --ink: #0f172a;
   --acc: var(--accent);
   --acc2: var(--accent-orange);
   --ok: var(--success);
   --bad: var(--error);
-  --ov: .5;
-  --surface: #f8fafc;
+  --ov: 0;
+  --surface: #ffffff;
   --surface-alt: #f1f5f9;
   --border: #cbd5e1;
   --border-light: #e2e8f0;
-  --text-muted: #64748b;
+  --text-muted: #475569;
   --text-main: var(--ink);
-  --white: #fff;
+  --white: #ffffff;
 
   box-sizing: border-box;
   padding-top: env(safe-area-inset-top,0px);
@@ -93,10 +93,10 @@
 :root[data-season="spring"],html.theme-spring{--bg:#dcfce7;--primary:#16a34a;--primary-dark:#15803d;--primary-light:#f0fdf4;--primary-bg:#f0fdf4;--primary-border:#86efac;--accent:#ec4899;--acc:#ec4899}
 *{box-sizing:inherit;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;height:100dvh;max-height:100dvh;margin:0;overscroll-behavior:none;overscroll-behavior-y:none;overscroll-behavior-x:none;touch-action:manipulation;-webkit-touch-callout:none;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}
-body{background:var(--bg);color:var(--ink);font-family:"Baloo 2",ui-rounded,"Comic Sans MS",system-ui,sans-serif;font-weight:600;overflow:hidden;position:relative}
-body::before{content:"";position:fixed;inset:0;background:url('bg.webp') center/cover;opacity:var(--ov);z-index:0}
+body{background:radial-gradient(circle at 20% 0%, #ffffff 0%, #eff6ff 55%, #e0f2fe 100%);color:var(--ink);font-family:"Baloo 2",ui-rounded,"Comic Sans MS",system-ui,sans-serif;font-weight:600;overflow:hidden;position:relative}
+body::before{content:"";display:none}
 #app{position:relative;z-index:1;height:100%;height:100dvh;max-height:100dvh;display:flex;flex-direction:column;max-width:960px;margin:0 auto;overflow:hidden}
-header{display:flex;align-items:center;gap:8px;padding:4px 12px;position:sticky;top:0;z-index:90;background:rgba(255,255,255,0.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1.5px solid rgba(255,255,255,0.9);box-shadow:0 4px 18px rgba(0,0,0,0.04);flex-shrink:0;box-sizing:border-box}
+header{display:flex;align-items:center;gap:8px;padding:6px 12px;position:sticky;top:0;z-index:90;background:rgba(255,255,255,0.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:2px solid #e2e8f0;box-shadow:0 4px 16px rgba(15,23,42,0.05);flex-shrink:0;box-sizing:border-box}
 header .sp{flex:1}
 .bk-lbl{display:none!important}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;-webkit-tap-highlight-color:transparent}
@@ -332,7 +332,7 @@ button:active,.card:active,.opt:active,.chip:active,.pill:active,.syl-btn:active
   header{padding:6px 8px;gap:6px}
   .hb{width:50px;height:50px;min-width:50px;min-height:50px}
   #backBtn{padding:6px 14px!important;min-width:64px!important;min-height:64px!important;font-size:16px!important;border-radius:27px!important}
-  #backBtn .bk-lbl{display:inline-block!important;font-size:15px!important;font-weight:800!important}
+  #backBtn .bk-lbl{display:none!important}
   .badge-btn{padding:6px 12px;font-size:15px;min-height:64px;min-width:64px;gap:6px}
   #langBtn{padding:4px 8px!important;font-size:14px!important;min-height:48px!important}
   .lang-txt{display:none}
@@ -5371,4 +5371,105 @@ main:has(.story-box) {
     padding: 4px 8px !important;
     white-space: nowrap !important;
   }
+}
+
+/* ============================================================================
+   P4-UI-OVERHAUL: CLAYMORPHISM SYSTEM ON MINIMAL LIGHT BACKGROUND (#EFF6FF)
+   ============================================================================ */
+.hero-box {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border: 2.5px solid #e2e8f0 !important;
+  border-radius: 26px !important;
+  box-shadow: 0 6px 0 #e2e8f0, 0 12px 24px rgba(15, 23, 42, 0.06) !important;
+  padding: 10px 16px !important;
+  margin-bottom: 8px !important;
+}
+.hero-title {
+  font-size: clamp(24px, 5.5vw, 34px) !important;
+  font-weight: 900 !important;
+  color: #0f172a !important;
+  letter-spacing: -0.3px;
+}
+.hero-subtitle {
+  font-size: clamp(13px, 2.8vw, 15px) !important;
+  color: #475569 !important;
+  font-weight: 700 !important;
+}
+.stars {
+  background: #ffffff !important;
+  border: 2.5px solid #fde68a !important;
+  color: #92400e !important;
+  box-shadow: 0 4px 0 #fcd34d, 0 6px 14px rgba(245, 158, 11, 0.14) !important;
+}
+.badge-btn {
+  background: #ffffff !important;
+  border: 2.5px solid #fed7aa !important;
+  color: #c2410c !important;
+  box-shadow: 0 4px 0 #fdba74, 0 6px 14px rgba(249, 115, 22, 0.14) !important;
+}
+.k-bc-back {
+  background: #ffffff !important;
+  border: 2.5px solid #fecdd3 !important;
+  box-shadow: 0 4px 0 #fda4af, 0 6px 14px rgba(244, 63, 94, 0.14) !important;
+}
+
+/* Home 4 Claymorphic Cards */
+.kid-home-btn {
+  box-shadow: 0 8px 0 rgba(15, 23, 42, 0.12), 0 12px 24px rgba(15, 23, 42, 0.08), inset 0 2px 0 rgba(255, 255, 255, 0.8) !important;
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease !important;
+}
+.kid-home-btn:active {
+  transform: translateY(4px) scale(0.98) !important;
+  box-shadow: 0 3px 0 rgba(15, 23, 42, 0.12), 0 6px 12px rgba(15, 23, 42, 0.06) !important;
+}
+.kid-btn-today.kid-btn-letters {
+  background: linear-gradient(180deg, #fff7ed 0%, #fed7aa 100%) !important;
+  border-color: #f97316 !important;
+  color: #7c2d12 !important;
+}
+.kid-btn-numbers {
+  background: linear-gradient(180deg, #eff6ff 0%, #bfdbfe 100%) !important;
+  border-color: #2563eb !important;
+  color: #1e3a8a !important;
+}
+.kid-btn-games {
+  background: linear-gradient(180deg, #fdf2f8 0%, #fbcfe8 100%) !important;
+  border-color: #ec4899 !important;
+  color: #831843 !important;
+}
+.kid-btn-stories {
+  background: linear-gradient(180deg, #f0fdf4 0%, #bbf7d0 100%) !important;
+  border-color: #22c55e !important;
+  color: #14532d !important;
+}
+
+/* Unified Claymorphic Cards & Game Elements */
+.card, .story-item, .act-card, .rv-item-card, .rv-half-board, .rv-cutout-board, .rv-shadow-slot, .rv-quad-card, .rv-pair-card {
+  box-shadow: 0 6px 0 #cbd5e1, 0 10px 20px rgba(15, 23, 42, 0.06) !important;
+}
+.rv-prompt, .rv-ribbon-blue {
+  background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%) !important;
+  border: 3px solid #ffffff !important;
+  box-shadow: 0 5px 0 #1d4ed8, 0 10px 18px rgba(37, 99, 235, 0.24) !important;
+}
+.chip, .pill {
+  font-weight: 800;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.chip.on, .pill.on {
+  background: #2563eb !important;
+  border-color: #1d4ed8 !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 0 #1e40af !important;
+}
+.parent-card, .settings-group, .pin-box {
+  background: #ffffff !important;
+  border: 2.5px solid #e2e8f0 !important;
+  border-radius: 24px !important;
+  box-shadow: 0 6px 0 #e2e8f0, 0 10px 22px rgba(15, 23, 42, 0.06) !important;
+}
+.k-bc {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border: 2px solid #e2e8f0 !important;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05) !important;
 }
