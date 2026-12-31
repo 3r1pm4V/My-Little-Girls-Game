@@ -5504,6 +5504,13 @@ main:has(.story-box) {
   height: auto;
   display: block;
 }
+.pp-spatial-img {
+  width: clamp(190px, 50vw, 260px);
+  height: clamp(190px, 50vw, 260px);
+  object-fit: cover;
+  border-radius: 20px;
+  display: block;
+}
 .pp-clock-svg {
   width: clamp(160px, 38vw, 210px);
   height: clamp(160px, 38vw, 210px);

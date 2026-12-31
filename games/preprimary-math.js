@@ -60,13 +60,7 @@
         { k: "bottom", labelVi: "Ở dưới", labelEn: "Under", ico: "⬇️" },
         { k: "left", labelVi: "Bên trái", labelEn: "Left", ico: "⬅️" }
       ],
-      svg: `
-        <svg viewBox="0 0 260 170" class="pp-scene-svg" aria-hidden="true">
-          <rect x="40" y="96" width="180" height="16" rx="6" fill="#d97706" stroke="#92400e" stroke-width="3"/>
-          <rect x="58" y="112" width="14" height="46" rx="4" fill="#b45309"/>
-          <rect x="188" y="112" width="14" height="46" rx="4" fill="#b45309"/>
-          <image href="img/animals/kitten.png" x="96" y="24" width="72" height="72"/>
-        </svg>`
+      img: "img/spatial/on_table.webp"
     },
     {
       id: "under_table",
@@ -78,13 +72,7 @@
         { k: "bottom", labelVi: "Ở dưới", labelEn: "Under", ico: "⬇️" },
         { k: "right", labelVi: "Bên phải", labelEn: "Right", ico: "➡️" }
       ],
-      svg: `
-        <svg viewBox="0 0 260 170" class="pp-scene-svg" aria-hidden="true">
-          <rect x="36" y="54" width="188" height="16" rx="6" fill="#d97706" stroke="#92400e" stroke-width="3"/>
-          <rect x="54" y="70" width="14" height="86" rx="4" fill="#b45309"/>
-          <rect x="192" y="70" width="14" height="86" rx="4" fill="#b45309"/>
-          <image href="img/animals/puppy.png" x="96" y="84" width="70" height="70"/>
-        </svg>`
+      img: "img/spatial/under_table.webp"
     },
     {
       id: "in_box",
@@ -96,12 +84,7 @@
         { k: "out", labelVi: "Ở ngoài", labelEn: "Outside", ico: "↗️" },
         { k: "bottom", labelVi: "Ở dưới", labelEn: "Under", ico: "⬇️" }
       ],
-      svg: `
-        <svg viewBox="0 0 260 170" class="pp-scene-svg" aria-hidden="true">
-          <rect x="74" y="76" width="112" height="74" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="4"/>
-          <image href="img/vocab/count_apple.png" x="98" y="52" width="64" height="64"/>
-          <rect x="74" y="96" width="112" height="54" rx="8" fill="#fbbf24" fill-opacity="0.88" stroke="#d97706" stroke-width="3"/>
-        </svg>`
+      img: "img/spatial/in_box.webp"
     },
     {
       id: "out_box",
@@ -113,12 +96,7 @@
         { k: "out", labelVi: "Ở ngoài", labelEn: "Outside", ico: "↗️" },
         { k: "top", labelVi: "Ở trên", labelEn: "On top", ico: "⬆️" }
       ],
-      svg: `
-        <svg viewBox="0 0 260 170" class="pp-scene-svg" aria-hidden="true">
-          <rect x="44" y="72" width="106" height="78" rx="10" fill="#fbbf24" stroke="#d97706" stroke-width="4"/>
-          <path d="M44 72 L64 50 H130 L150 72 Z" fill="#fde68a" stroke="#d97706" stroke-width="3"/>
-          <image href="img/vocab/count_strawberry.png" x="172" y="90" width="62" height="62"/>
-        </svg>`
+      img: "img/spatial/out_box.webp"
     },
     {
       id: "left_tree",
@@ -130,12 +108,7 @@
         { k: "right", labelVi: "Bên phải", labelEn: "Right", ico: "➡️" },
         { k: "top", labelVi: "Ở trên", labelEn: "On top", ico: "⬆️" }
       ],
-      svg: `
-        <svg viewBox="0 0 260 170" class="pp-scene-svg" aria-hidden="true">
-          <rect x="136" y="88" width="22" height="66" rx="6" fill="#92400e"/>
-          <circle cx="147" cy="64" r="42" fill="#22c55e" stroke="#15803d" stroke-width="3"/>
-          <image href="img/animals/bunny.png" x="34" y="78" width="74" height="74"/>
-        </svg>`
+      img: "img/spatial/left_tree.webp"
     },
     {
       id: "right_tree",
@@ -147,12 +120,7 @@
         { k: "right", labelVi: "Bên phải", labelEn: "Right", ico: "➡️" },
         { k: "bottom", labelVi: "Ở dưới", labelEn: "Under", ico: "⬇️" }
       ],
-      svg: `
-        <svg viewBox="0 0 260 170" class="pp-scene-svg" aria-hidden="true">
-          <rect x="92" y="88" width="22" height="66" rx="6" fill="#92400e"/>
-          <circle cx="103" cy="64" r="42" fill="#22c55e" stroke="#15803d" stroke-width="3"/>
-          <image href="img/animals/bear.png" x="150" y="76" width="76" height="76"/>
-        </svg>`
+      img: "img/spatial/right_tree.webp"
     }
   ];
 
@@ -184,7 +152,7 @@
           <div class="rv-ribbon-blue">${_T(sc.qVi, sc.qEn)}</div>
           ${renderRoundBadge(spState.round)}
         </div>
-        <div class="pp-scene-card">${sc.svg}</div>
+        <div class="pp-scene-card"><img src="${sc.img}" class="pp-spatial-img" alt="${sc.qVi}"></div>
         <div class="pp-choices-row">
           ${opts.map(o => `
             <button type="button" class="pp-choice-btn" data-k="${o.k}">

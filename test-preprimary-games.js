@@ -28,7 +28,7 @@ const mathMod = require('./games/preprimary-math.js');
 const lifeMod = require('./games/preprimary-life.js');
 
 mathMod.spatialGame(true);
-assert(html.includes('pp-scene-svg') && html.includes('pp-choice-btn'), 'spatialGame phải render cảnh SVG & nút chọn');
+assert(html.includes('pp-spatial-img') && html.includes('pp-choice-btn'), 'spatialGame phải render ảnh 3D & nút chọn');
 
 mathMod.numberBondGame(true);
 assert(html.includes('pp-bond-stage') && html.includes('rv-num-choice-btn'), 'numberBondGame phải render sơ đồ tách-gộp số');

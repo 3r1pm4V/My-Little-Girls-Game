@@ -7,6 +7,12 @@ Mọi thay đổi trong dự án được ghi nhận tại đây theo nguyên t�
 ## [Unreleased]
 
 ### 2026-12-31
+- **feat(P4-FLOW-ASSETS: Thay Thế SVG & Emoji Bằng Bộ Ảnh 3D Google Flow)**:
+  - Chuyển đổi 11 ảnh 3D sinh từ Google Flow sang WebP dung lượng nhẹ (`4–35 KB/ảnh`):
+    - `img/spatial/*.webp` (6 ảnh): *Mèo trên bàn, Cún dưới bàn, Táo trong hộp, Dâu ngoài hộp, Thỏ trái cây, Gấu phải cây* thay thế hoàn toàn SVG trong `spatialGame`.
+    - `img/games/*.webp` (5 icon 3D Claymorphism): `game_number_bond`, `game_spatial`, `game_clock_time`, `game_tones`, `game_life_skills` thay thế emoji trong `app.js`.
+  - Cập nhật `test-preprimary-games.js` và precache `sw.js` (`bhv-v174`, `88c28644609c825f`).
+
 - **feat(P4-PREPRIMARY-PACK: Bổ Sung Bộ 5 Trò Chơi Tiền Tiểu Học & Phân Nhóm Chủ Đề Trực Quan)**:
   - **Module Toán & Tư duy Tiền tiểu học (`games/preprimary-math.js`)**:
     - `spatialGame` (*Vị trí không gian*): 6 cảnh SVG kết hợp ảnh con vật/đồ vật 3D cho bé phân biệt *Ở trên / Ở dưới / Ở trong / Ở ngoài / Bên trái / Bên phải*.

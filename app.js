@@ -92,6 +92,11 @@ I["game_ten_frame"]="img/games/game_ten_frame.png";
 I["game_pair_link"]="img/games/game_pair_link.png";
 I["game_math_sum"]="img/games/game_math_sum.png";
 I["game_animal_path"]="img/games/game_animal_path.png";
+I["game_number_bond"]="img/games/game_number_bond.webp";
+I["game_spatial"]="img/games/game_spatial.webp";
+I["game_clock_time"]="img/games/game_clock_time.webp";
+I["game_tones"]="img/games/game_tones.webp";
+I["game_life_skills"]="img/games/game_life_skills.webp";
 I["count_sun"]="img/vocab/count_sun.png";
 I["count_cat"]="img/vocab/count_cat.png";
 I["count_car"]="img/vocab/count_car.png";
@@ -3128,21 +3133,21 @@ function games() {
         <button type="button" class="games-side-nav-btn games-prev-btn" id="gamesPrevBtn" aria-label="${T("Trang trước","Previous")}" title="${T("Trang trước","Previous")}"><span class="games-side-nav-icon">◀</span></button>
         <div class="cards game-cards" id="gamesCardGrid">
           ${card("countGame",`<img src="${I.game_count}" class="g-ico">`,"Đếm hình","Count","math","math")}
-          ${card("numberBondGame",`<b style="font-size:46px">🔢</b>`,"Tách & Gộp số","Number Bonds","math","math")}
+          ${card("numberBondGame",`<img src="${I.game_number_bond}" class="g-ico">`,"Tách & Gộp số","Number Bonds","math","math")}
           ${card("mis",`<img src="${I.game_missing}" class="g-ico">`,"Thiếu số","Missing","math","math")}
           ${card("cmpS",`<img src="${I.game_compare}" class="g-ico">`,"So sánh","Compare","math","math")}
           ${card("bubbleGame",`<img src="${I.game_bubble}" class="g-ico">`,"Bắt bóng","Bubble","vietnamese","vietnamese")}
           ${card("match",`<img src="${I.game_match}" class="g-ico">`,"Ghép chữ","Match","vietnamese","vietnamese")}
           ${card("mem",`<img src="${I.game_memory}" class="g-ico">`,"Lật thẻ","Memory","vietnamese","vietnamese")}
           ${card("sizeCompareGame",`<img src="${I.game_size_compare}" class="g-ico">`,"To nhỏ & Đếm so sánh","Big/Small & Compare","math","math")}
-          ${card("spatialGame",`<b style="font-size:46px">🧭</b>`,"Vị trí không gian","Spatial Position","logic","logic")}
-          ${card("clockTimeGame",`<b style="font-size:46px">⏰</b>`,"Xem giờ & Thời gian","Clock & Time","logic","logic")}
+          ${card("spatialGame",`<img src="${I.game_spatial}" class="g-ico">`,"Vị trí không gian","Spatial Position","logic","logic")}
+          ${card("clockTimeGame",`<img src="${I.game_clock_time}" class="g-ico">`,"Xem giờ & Thời gian","Clock & Time","logic","logic")}
           ${card("puzzleGame",`<img src="${I.game_puzzle}" class="g-ico">`,"Ghép tranh & Hình bóng","Picture & Shadow Puzzle","logic","logic")}
           ${card("pairMatchGame",`<img src="${I.game_pair_link}" class="g-ico">`,"Ghép đôi quen thuộc","Pair Match","logic","logic")}
           ${card("colorShapeGame",`<img src="${I.game_color_shape}" class="g-ico">`,"Giỏ màu & Hình dạng","Colors & Shapes","logic","logic")}
           ${card("oddSpotGame",`<img src="${I.game_odd_spot}" class="g-ico">`,"Tinh mắt Tìm khác biệt","Odd One Out & Patterns","logic","logic")}
-          ${card("toneGame",`<b style="font-size:46px">🎵</b>`,"6 Dấu thanh vui","Vietnamese Tones","vietnamese","vietnamese")}
-          ${card("lifeSkillsGame",`<b style="font-size:46px">💖</b>`,"Cảm xúc & Kỹ năng","Emotions & Skills","vietnamese","vietnamese")}
+          ${card("toneGame",`<img src="${I.game_tones}" class="g-ico">`,"6 Dấu thanh vui","Vietnamese Tones","vietnamese","vietnamese")}
+          ${card("lifeSkillsGame",`<img src="${I.game_life_skills}" class="g-ico">`,"Cảm xúc & Kỹ năng","Emotions & Skills","vietnamese","vietnamese")}
           ${card("artStudioGame",`<img src="${I.game_art_studio}" class="g-ico">`,"Tô màu & Bút phát sáng","Coloring & Glow Pen","game","creative")}
           ${card("fruitSlash",`<img src="${I.game_fruit_slash}" class="g-ico">`,"Chém trái cây","Fruit Slash","game","creative")}
         </div>
