@@ -7,6 +7,13 @@ Mọi thay đổi trong dự án được ghi nhận tại đây theo nguyên t�
 ## [Unreleased]
 
 ### 2026-12-31
+- **feat(P4-CLAY-ICONS: Đồng Bộ Toàn Bộ 22 Icon 3D Claymorphism Từ Google Flow)**:
+  - Tạo lại toàn bộ bộ icon sang phong cách 3D Claymorphism đồng nhất (256×256 PNG):
+    - **Trang chủ & Điều hướng (5):** `home_letters.png`, `home_numbers.png`, `home_games.png`, `home_stories.png`, `btn_back_circle.png`.
+    - **Học chữ (`lettersHome`, 4):** `letters_strokes.png`, `letters_alphabet.png`, `letters_phonics.png`, `letters_posture.png`.
+    - **Góc Trò chơi (13):** `game_count.png`, `game_missing.png`, `game_compare.png`, `game_bubble.png`, `game_match.png`, `game_memory.png`, `game_size_compare.png`, `game_puzzle.png`, `game_pair_link.png`, `game_color_shape.png`, `game_odd_spot.png`, `game_art_studio.png`, `game_fruit_slash.png`.
+  - Đồng bộ precache `sw.js` (`bhv-v175`).
+
 - **feat(P4-FLOW-ASSETS: Thay Thế SVG & Emoji Bằng Bộ Ảnh 3D Google Flow)**:
   - Chuyển đổi 11 ảnh 3D sinh từ Google Flow sang WebP dung lượng nhẹ (`4–35 KB/ảnh`):
     - `img/spatial/*.webp` (6 ảnh): *Mèo trên bàn, Cún dưới bàn, Táo trong hộp, Dâu ngoài hộp, Thỏ trái cây, Gấu phải cây* thay thế hoàn toàn SVG trong `spatialGame`.
