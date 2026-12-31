@@ -1,0 +1,13 @@
+{
+  "appId": "com.behocvui.app",
+  "appName": "Bé học vui",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#d9f1ff"
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

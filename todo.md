@@ -154,6 +154,7 @@ Luật làm việc: xem `AGENTS.md`. Lộ trình: xem `PLAN.md`.
 - [~] **P6-07 (P1)** Checklist release v1.0 & chuẩn bị tag v1.0: đã lập tài liệu `docs/release-v1.0-checklist.md`, sẵn sàng gắn tag `v1.0` sau khi thử thiết bị
 - [x] **P6-08 (P1)** Sửa lỗi cú pháp code (`img-s.js`, `styles.css`), dọn sạch 124 khóa trùng lặp/xung đột trong `audio-map.js`, tinh chỉnh lặp từ tiếng Việt trong UI (2026-10-26)
 - [x] **P6-PWA-FIX (P1)** Tối ưu cài đặt Service Worker trên Chrome tablet & GitHub Pages (`sw.js`, `index.html`): chỉ precache `CORE` trong `install`, chuyển `OPT`/`OPT_AUDIO` sang tải nền theo lô 6 file/lần sau `activate`, dùng Network-First cho `navigate` (`index.html`), và đăng ký `./sw.js` kèm log lỗi rõ ràng; bump cache `sw.js` bhv-v167 (2026-12-31)
+- [x] **P6-APK-CI (P1)** Đóng gói game Android APK offline bằng Capacitor trong `android-app/` và tự động build qua GitHub Actions (`.github/workflows/build-apk.yml`), giữ nguyên web thuần không cần build ở root; bump cache `sw.js` bhv-v168 (2026-12-31)
 
 ---
 
@@ -210,3 +211,4 @@ Luật làm việc: xem `AGENTS.md`. Lộ trình: xem `PLAN.md`.
 
 | 2026-12-02 | P2-08 (README.md) | Tạo `README.md` hướng dẫn chạy local (`server.js` / `run-local.bat`), chạy test, thêm bài học theo `skills.js` & `activity.schema.json`, và deploy Netlify/static host |
 | 2026-12-31 | P6-PWA-FIX (Tablet Chrome & GitHub Pages SW Fix) | Sửa `sw.js` chỉ chặn `install` cho 27 file `CORE`, tải nền `OPT`/`OPT_AUDIO` theo lô 6 file/lần sau `activate`, dùng Network-First cho `navigate`, cập nhật đăng ký `./sw.js` trong `index.html`; bump sw `bhv-v167`; 21/21 test PASS |
+| 2026-12-31 | P6-APK-CI (Android APK Offline Build via GitHub Actions) | Tạo cấu hình Capacitor độc lập trong `android-app/` (`package.json`, `capacitor.config.json`) + workflow `.github/workflows/build-apk.yml` tự động build `be-hoc-vui-android.apk`; bỏ qua đăng ký SW khi chạy trong `window.Capacitor`; bump sw `bhv-v168`; 21/21 test PASS |

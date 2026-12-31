@@ -78,4 +78,4 @@
 <script src="numbers.js"></script>
 <script src="spelling.js"></script>
 <script src="app.js"></script>
-<script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{scope:"./"}).catch(err=>console.warn("SW register failed:",err)))</script></body></html>
+<script>if("serviceWorker"in navigator&&!window.Capacitor)addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{scope:"./"}).catch(err=>console.warn("SW register failed:",err)))</script></body></html>

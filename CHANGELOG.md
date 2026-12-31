@@ -7,6 +7,12 @@ Mọi thay đổi trong dự án được ghi nhận tại đây theo nguyên t�
 ## [Unreleased]
 
 ### 2026-12-31
+- **feat(P6-APK-CI: Đóng Gói Android APK Offline Bằng Capacitor & GitHub Actions)**:
+  - **Cấu hình Capacitor cô lập trong `android-app/` (`package.json`, `capacitor.config.json`)**: Giữ nguyên web thuần không cần build ở thư mục gốc (`appId: com.behocvui.app`, `appName: Bé học vui`).
+  - **Workflow `.github/workflows/build-apk.yml`**: Tự động gom toàn bộ HTML/CSS/JS/ảnh/font/433 audio vào `android-app/www/`, tạo project Android, gắn icon `icon-192.png`/`icon-512.png`, build ra file `be-hoc-vui-android.apk` (upload lên GitHub Actions Artifacts và đính kèm Release khi push tag `v*`).
+  - **Tương thích WebView (`index.html`, `.gitignore`)**: Bỏ qua đăng ký `sw.js` khi chạy bên trong `window.Capacitor` để tránh cache trùng lặp; thêm `android-app/node_modules/`, `android-app/www/`, `android-app/android/`, `*.apk` vào `.gitignore`.
+  - **Service Worker**: Bump cache lên `bhv-v168` (`fe7c486822b39f8b`).
+
 - **fix(P6-PWA-FIX: Khắc Phục Treo Cài Đặt PWA Trên Tablet Chrome & GitHub Pages)**:
   - **Không chặn `install` bằng 529 request song song (`sw.js`)**: Chỉ `c.addAll(CORE)` (27 file cốt lõi) trong `install` để Service Worker cài đặt và `skipWaiting()` hoàn tất trong 1–2 giây.
   - **Tải nền theo lô (`warmOptionalCaches`)**: Sau `activate`, âm thanh `OPT_AUDIO` và tài nguyên `OPT` được tải nền theo lô nhỏ **6 file/lần** (bỏ qua file đã có trong cache), tránh bị GitHub Pages rate-limit hoặc quá tải bộ nhớ trên tablet Android.
